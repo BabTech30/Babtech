@@ -6,12 +6,11 @@ import { FaqList } from '@/components/FaqList'
 import { Icon, type IconName } from '@/components/Icon'
 import { JsonLd } from '@/components/JsonLd'
 import { PostCard } from '@/components/PostCard'
-import { ProcessSteps } from '@/components/ProcessSteps'
-import { ServiceCard } from '@/components/ServiceCard'
+import { accentStyles, ServiceCard } from '@/components/ServiceCard'
 import { community } from '@/data/community'
 import { faqGroups } from '@/data/faq'
 import { caseStudies } from '@/data/portfolio'
-import { levels, transversal, turnkey } from '@/data/services'
+import { levels, process as method, transversal, turnkey } from '@/data/services'
 import { departments, zonesIn } from '@/data/zones'
 import { getAllPosts } from '@/lib/blog'
 import { graph, webPageNode } from '@/lib/schema'
@@ -32,6 +31,7 @@ const stats = [
   { value: '< 24 h', label: 'pour une réponse', color: 'text-emerald-b' },
 ]
 
+/** Trois raisons sur l'accueil ; Google et les IA, le local et le suivi ont chacun leur rubrique plus bas. */
 const reasons: { icon: IconName; title: string; desc: string }[] = [
   {
     icon: 'building',
@@ -44,26 +44,19 @@ const reasons: { icon: IconName; title: string; desc: string }[] = [
     desc: "Site, application métier, automatisations, référencement : tout est pensé ensemble, et tout se parle. Pas de prestataires qui se renvoient la balle.",
   },
   {
-    icon: 'sparkles',
-    title: 'Pensé pour Google… et pour les IA',
-    desc: "Chaque projet intègre le SEO local et le GEO : ton entreprise est structurée pour être trouvée sur Google et citée par ChatGPT, Perplexity ou Gemini.",
-  },
-  {
-    icon: 'map-pin',
-    title: 'Local et joignable',
-    desc: "Basé près de Montpellier, je travaille avec les entreprises de l'Hérault et du Gard. On se parle en visio ou autour d'un café, et tu as une réponse sous 24 h.",
-  },
-  {
     icon: 'lock',
     title: 'Pas de jargon, pas de piège',
     desc: "Des prix clairs, un devis gratuit et détaillé, pas de mauvaise surprise. Tu comprends ce que tu achètes et tu gardes la main.",
   },
-  {
-    icon: 'handshake',
-    title: 'Un accompagnement qui dure',
-    desc: "Ton projet ne s'arrête pas à la livraison : suivi, évolutions, formation, et bientôt une communauté pour progresser entre entrepreneurs.",
-  },
 ]
+
+/** Projet mis en avant, en images : le seul dont les captures sont publiées (public/realisations/). */
+const featured = caseStudies.find((c) => c.media?.images.length)
+const otherCases = caseStudies.filter((c) => c !== featured)
+const shot = (name: string) => featured?.media?.images.find((img) => img.src.includes(name))
+const heroDesktopShot = shot('tableau-de-bord')
+const heroPhoneShot = shot('reservation-mobile')
+const featuredShot = shot('-site') ?? featured?.media?.images[0]
 
 const homeFaq = faqGroups.flatMap((g) => g.items).filter((item) =>
   [
@@ -82,37 +75,41 @@ export default function Home() {
     <>
       <JsonLd data={graph(webPageNode({ path: '/', name: title, description, breadcrumb: false }))} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20">
+      {/* Premier écran : la promesse, l'action, et un vrai projet en image. */}
+      <section className="relative overflow-hidden pb-12 pt-8 md:pb-20 md:pt-16">
         <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 -top-32 h-[680px] w-[680px]"
           style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.11) 0%, transparent 65%)' }}
         />
-        <div className="container-b relative grid items-center gap-14 lg:grid-cols-[1.45fr_1fr]">
+        <div className="container-b relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
             <p className="section-tag rounded-full border border-emerald-b/25 bg-emerald-b/[0.08] px-3.5 py-1.5 text-emerald-b">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-b" />
               Studio digital & IA · Montpellier<span className="hidden sm:inline"> · Hérault & Gard</span>
             </p>
-            <h1 className="h1 mb-6">
-              Sites internet, applications métier et <span className="text-gradient">IA</span> pour les TPE de Montpellier, de l&apos;Hérault et du Gard
+            <h1 className="h1 mb-4 md:mb-6">
+              Des clients en plus. <span className="text-gradient">Des heures gagnées.</span>
             </h1>
-            <p className="lead mb-9 max-w-[620px]">
-              Ancien chef d&apos;entreprise, je construis le digital que j&apos;aurais voulu avoir&nbsp;: un site qui t&apos;amène des clients, des
-              outils qui te font gagner des heures, et de l&apos;IA qui travaille pour toi.
+            <p className="lead mb-6 max-w-[560px] md:mb-9">
+              Sites internet, applications métier et IA pour les TPE, artisans et commerçants de Montpellier, de l&apos;Hérault et du Gard. Conçus par
+              un ancien chef d&apos;entreprise.
             </p>
-            <div className="flex flex-wrap gap-3.5">
+            <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
               <Link href={site.bookingPath} className="btn-primary" data-track="rendez-vous">
                 <Icon name="calendar" className="h-[18px] w-[18px]" />
                 Réserver un appel gratuit
               </Link>
-              <Link href="/services" className="btn-secondary">
+              {/* Téléphone : simple lien, pour laisser la place au visuel dès le premier écran. */}
+              <Link href="/services" className="inline-flex items-center justify-center gap-1.5 text-[15px] font-medium text-txt-primary hover:text-white sm:hidden">
+                Découvrir les services <Icon name="arrow-right" className="h-4 w-4" />
+              </Link>
+              <Link href="/services" className="btn-secondary hidden sm:inline-flex">
                 Découvrir les services
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[13.5px] text-txt-secondary">
+            <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-2.5 text-[13.5px] text-txt-secondary sm:flex">
               {['Devis gratuit, réponse sous 24 h', 'Sans jargon, sans engagement', 'Visible sur Google et dans les IA'].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <Icon name="check" className="h-4 w-4 text-emerald-b" />
@@ -122,108 +119,245 @@ export default function Home() {
             </ul>
           </div>
 
-          <aside aria-label="Bastien, fondateur de BabTech" className="card relative overflow-hidden p-7 md:p-8">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-b to-bronze" />
-            <div className="mb-6 flex items-center gap-4">
-              <Image
-                src={site.founder.avatarSmall}
-                alt={`Portrait de ${site.founder.name}`}
-                width={128}
-                height={128}
-                loading="eager"
-                className="h-14 w-14 rounded-2xl border border-white/10 object-cover"
-              />
-              <div>
-                <p className="font-outfit text-lg font-semibold text-white">{site.founder.name}</p>
-                <p className="text-sm text-txt-secondary">Fondateur de BabTech</p>
+          {featured && heroDesktopShot && heroPhoneShot && (
+            <figure className="mx-auto w-full max-w-[560px] lg:max-w-none">
+              <div className="relative pb-8 pr-3 sm:pr-5">
+                <div className="overflow-hidden rounded-xl border border-white/[0.12] bg-[#1c1917] shadow-2xl shadow-black/50">
+                  <div aria-hidden="true" className="flex items-center gap-1.5 px-3 py-2">
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                  </div>
+                  <Image
+                    src={heroDesktopShot.src}
+                    alt={heroDesktopShot.alt}
+                    width={heroDesktopShot.width}
+                    height={heroDesktopShot.height}
+                    priority
+                    className="h-auto w-full"
+                  />
+                </div>
+                <div className="absolute bottom-0 right-0 w-[27%] overflow-hidden rounded-[14px] border-[4px] border-[#0b131b] shadow-2xl shadow-black/60 ring-1 ring-white/15 sm:rounded-[20px] sm:border-[6px]">
+                  <Image src={heroPhoneShot.src} alt={heroPhoneShot.alt} width={heroPhoneShot.width} height={heroPhoneShot.height} priority className="h-auto w-full" />
+                </div>
               </div>
-            </div>
-            <blockquote className="mb-7 border-l-2 border-bronze pl-4 text-[15px] italic leading-relaxed text-txt-primary">
-              «&nbsp;Patron à 22 ans, j&apos;ai vécu les devis qui traînent et la gestion sur Excel. Aujourd&apos;hui, je crée les outils qui
-              règlent ces problèmes.&nbsp;»
-            </blockquote>
-            <ul className="grid grid-cols-2 gap-3">
-              {stats.map((s) => (
-                <li key={s.label} className="rounded-xl border border-bord bg-white/[0.02] p-4">
-                  <span className={`block font-outfit text-2xl font-bold leading-none ${s.color}`}>{s.value}</span>
-                  <span className="mt-1.5 block text-[12.5px] leading-snug text-txt-muted">{s.label}</span>
-                </li>
-              ))}
-            </ul>
-          </aside>
+              <figcaption className="mt-3 text-[12.5px] leading-relaxed text-txt-muted">
+                {featured.title}, Montpellier&nbsp;: tableau de bord et réservation sur téléphone (données de démonstration).{' '}
+                <Link href={`/portfolio#${featured.slug}`} className="font-medium text-emerald-b hover:underline">
+                  Voir le projet
+                </Link>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
-      {/* Services */}
-      <section className="border-y border-bord bg-nuit-light py-14 md:py-24" aria-labelledby="services-titre">
+      {/* Qui est derrière : une bande courte, pas une carte d'un écran. */}
+      <section aria-label="Bastien, fondateur de BabTech" className="border-y border-bord bg-nuit-deep py-7 md:py-9">
+        <div className="container-b grid items-center gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+          <div className="flex items-start gap-4">
+            <Image
+              src={site.founder.avatarSmall}
+              alt={`Portrait de ${site.founder.name}`}
+              width={128}
+              height={128}
+              className="h-14 w-14 shrink-0 rounded-2xl border border-white/10 object-cover"
+            />
+            <div>
+              <p className="font-outfit font-semibold text-white">
+                {site.founder.name} <span className="font-dm text-sm font-normal text-txt-secondary">· Fondateur de BabTech</span>
+              </p>
+              <blockquote className="mt-1.5 text-[14.5px] italic leading-relaxed text-txt-primary">
+                «&nbsp;Patron à 22 ans, j&apos;ai vécu les devis qui traînent et la gestion sur Excel. Aujourd&apos;hui, je crée les outils qui
+                règlent ces problèmes.&nbsp;»
+              </blockquote>
+            </div>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
+            {stats.map((s) => (
+              <li key={s.label}>
+                <span className={`block font-outfit text-xl font-bold leading-none ${s.color}`}>{s.value}</span>
+                <span className="mt-1.5 block text-[12.5px] leading-snug text-txt-muted">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Services : les 3 niveaux en cartes, les 3 autres en liens courts. */}
+      <section className="border-b border-bord bg-nuit-light py-10 md:py-24" aria-labelledby="services-titre">
         <div className="container-b">
-          <div className="mb-8 md:mb-12 max-w-[720px]">
+          <div className="mb-7 max-w-[720px] md:mb-12">
             <p className="section-tag text-emerald-b">Ce que je fais</p>
-            <h2 id="services-titre" className="section-title mb-4">
+            <h2 id="services-titre" className="section-title mb-3 md:mb-4">
               3 niveaux pour avancer à ton rythme
             </h2>
-            <p className="text-[17px] leading-relaxed text-txt-secondary">
+            <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">
               Être trouvé, travailler plus vite, puis faire travailler la tech à ta place. On commence là où tu en es, sans forfait surdimensionné.
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {levels.map((s) => (
               <ServiceCard key={s.slug} service={s} compact />
             ))}
           </div>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
+          <ul className="mt-4 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-5">
             {[...turnkey, ...transversal].map((s) => (
-              <ServiceCard key={s.slug} service={s} compact />
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="card card-hover flex h-full items-center gap-3.5 px-4 py-3.5 md:px-5 md:py-4"
+                >
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${accentStyles[s.accent].iconBg}`}>
+                    <Icon name={s.icon} className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-outfit text-[15px] font-semibold leading-snug text-white">{s.name}</span>
+                    <span className="mt-0.5 block text-[13px] text-txt-secondary">{fr(s.priceLabel)}</span>
+                  </span>
+                  <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-txt-muted" />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-6">
+            <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
+              Comparer tous les services et les tarifs <Icon name="arrow-right" className="h-4 w-4" />
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* Pourquoi BabTech */}
-      <section className="py-14 md:py-24" aria-labelledby="pourquoi-titre">
+      {/* Réalisations : la preuve en images, tôt dans la page. */}
+      <section className="py-10 md:py-24" aria-labelledby="realisations-titre">
         <div className="container-b">
-          <div className="mb-8 md:mb-12 max-w-[720px]">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
+            <div className="max-w-[640px]">
+              <p className="section-tag text-bronze">Réalisations</p>
+              <h2 id="realisations-titre" className="section-title">
+                Des projets concrets, pas des maquettes
+              </h2>
+            </div>
+            <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
+              Tous les projets <Icon name="arrow-right" className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {featured && (
+            <article className="card relative overflow-hidden lg:grid lg:grid-cols-[1.25fr_1fr]">
+              {featuredShot && (
+                <Image
+                  src={featuredShot.src}
+                  alt={featuredShot.alt}
+                  width={featuredShot.width}
+                  height={featuredShot.height}
+                  className="h-auto w-full lg:h-full lg:object-cover lg:object-left"
+                />
+              )}
+              <div className="p-6 md:p-8">
+                <p className="mb-2 text-[12px] uppercase tracking-[1.5px] text-txt-muted">{featured.sector}</p>
+                <h3 className="mb-3 font-outfit text-xl font-semibold text-white md:text-2xl">
+                  <Link href={`/portfolio#${featured.slug}`} className="after:absolute after:inset-0">
+                    {featured.title}
+                  </Link>
+                </h3>
+                <p className="mb-5 text-[14.5px] leading-relaxed text-txt-secondary">{fr(featured.result)}</p>
+                {featured.facts && (
+                  <ul className="mb-5 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-bord pt-5">
+                    {featured.facts.map((f) => (
+                      <li key={f.label}>
+                        <span className="block font-outfit text-xl font-bold leading-none text-emerald-b">{fr(f.value)}</span>
+                        <span className="mt-1.5 block text-[12.5px] leading-snug text-txt-muted">{fr(f.label)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-b">
+                  Voir le projet <Icon name="arrow-right" className="h-4 w-4" />
+                </span>
+              </div>
+            </article>
+          )}
+
+          <ul className="mt-4 grid gap-3 md:mt-5 md:grid-cols-2 md:gap-5">
+            {otherCases.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/portfolio#${c.slug}`} className="card card-hover flex h-full items-center gap-4 px-5 py-4 md:px-7 md:py-5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] uppercase tracking-[1.5px] text-txt-muted">{c.sector}</span>
+                    <span className="mt-1 block font-outfit text-lg font-semibold text-white">{c.title}</span>
+                    <span className="mt-1.5 hidden text-[14px] leading-relaxed text-txt-secondary md:block">{fr(c.result)}</span>
+                  </span>
+                  <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-emerald-b" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Pourquoi BabTech, et la méthode en quatre lignes. */}
+      <section className="border-y border-bord bg-nuit-light py-10 md:py-24" aria-labelledby="pourquoi-titre">
+        <div className="container-b">
+          <div className="mb-7 max-w-[720px] md:mb-12">
             <p className="section-tag text-bronze">Pourquoi BabTech</p>
             <h2 id="pourquoi-titre" className="section-title">
               Le digital pensé par quelqu&apos;un qui connaît ta réalité
             </h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 lg:grid-cols-3">
             {reasons.map((r) => (
-              // Téléphone : icône à gauche du texte (carte moins haute) ; tablette et plus : icône au-dessus.
-              <div key={r.title} className="card flex gap-4 p-5 sm:block sm:p-7">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-emerald-b sm:mb-5">
+              // Téléphone et tablette : icône à gauche du texte (carte moins haute) ; ordinateur : icône au-dessus.
+              <div key={r.title} className="card flex gap-4 p-5 lg:block lg:p-7">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-emerald-b lg:mb-5">
                   <Icon name={r.icon} className="h-[22px] w-[22px]" />
                 </span>
                 <div>
-                  <h3 className="mb-1.5 font-outfit text-lg font-semibold tracking-tight text-white sm:mb-2.5">{r.title}</h3>
+                  <h3 className="mb-1.5 font-outfit text-[17px] font-semibold leading-snug tracking-tight text-white lg:mb-2.5 lg:text-lg">{r.title}</h3>
                   <p className="text-[14.5px] leading-relaxed text-txt-secondary">{fr(r.desc)}</p>
                 </div>
               </div>
             ))}
           </div>
+
+          <h3 className="mb-5 mt-10 font-outfit text-xl font-semibold tracking-tight text-white md:mt-14 md:text-2xl">Ma méthode&nbsp;: simple, efficace, sans jargon</h3>
+          {/* Téléphone : les quatre étapes tiennent en deux lignes ; le détail s'affiche à partir de la tablette. */}
+          <ol className="grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-4">
+            {method.map((step, i) => (
+              <li key={step.title} className="flex items-baseline gap-3 sm:items-start sm:gap-4 lg:block">
+                <span aria-hidden="true" className="shrink-0 font-outfit text-xl font-extrabold leading-none text-white/40 sm:w-9 sm:text-2xl lg:mb-3 lg:block lg:w-auto lg:text-[34px]">
+                  0{i + 1}
+                </span>
+                <div>
+                  <p className={`font-outfit text-[17px] font-semibold sm:mb-1 ${i % 2 ? 'text-bronze' : 'text-emerald-b'}`}>{step.title}</p>
+                  <p className="hidden text-sm leading-relaxed text-txt-secondary sm:block">{fr(step.desc)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* GEO */}
-      <section className="relative overflow-hidden border-y border-bord bg-nuit-deep py-14 md:py-24" aria-labelledby="geo-titre">
+      <section className="relative overflow-hidden bg-nuit-deep py-10 md:py-24" aria-labelledby="geo-titre">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px]"
           style={{ background: 'radial-gradient(circle, rgba(196,168,125,0.08) 0%, transparent 70%)' }}
         />
-        <div className="container-b relative grid items-center gap-12 lg:grid-cols-2">
+        <div className="container-b relative grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="section-tag text-emerald-b">SEO local + GEO</p>
-            <h2 id="geo-titre" className="section-title mb-5">
+            <h2 id="geo-titre" className="section-title mb-4 md:mb-5">
               Tes clients cherchent sur Google… et demandent maintenant à l&apos;IA
             </h2>
-            <p className="mb-5 text-[17px] leading-relaxed text-txt-secondary">
+            <p className="mb-5 text-base leading-relaxed text-txt-secondary md:text-[17px]">
               ChatGPT, Perplexity, Gemini ou Copilot répondent directement aux questions de tes futurs clients, en citant quelques entreprises.
               Le <strong className="font-medium text-txt-primary">GEO (Generative Engine Optimization)</strong> consiste à faire partie de ces
               réponses.
             </p>
-            <ul className="mb-8 space-y-3 text-[15px] text-txt-secondary">
+            {/* Le détail technique est sur la page du service ; sur téléphone, l'illustration suffit. */}
+            <ul className="mb-8 hidden space-y-3 text-[15px] text-txt-secondary md:block">
               {[
                 'Contenus factuels et structurés : services, prix indicatifs, zone, FAQ',
                 'Données Schema.org, fichier llms.txt et robots IA autorisés',
@@ -241,7 +375,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <figure className="card p-6 md:p-7">
+          <figure className="card p-5 md:p-7">
             <div className="mb-4 flex items-center gap-2 text-xs text-txt-muted">
               <Icon name="sparkles" className="h-4 w-4 text-bronze" />
               Assistant IA
@@ -261,71 +395,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Méthode */}
-      <section className="py-14 md:py-24" aria-labelledby="methode-titre">
-        <div className="container-b">
-          <div className="mb-8 md:mb-12 max-w-[720px]">
-            <p className="section-tag text-emerald-b">Ma méthode</p>
-            <h2 id="methode-titre" className="section-title">
-              Simple. Efficace. Sans jargon.
-            </h2>
-          </div>
-          <ProcessSteps />
-        </div>
-      </section>
-
-      {/* Réalisations */}
-      <section className="border-y border-bord bg-nuit-light py-14 md:py-24" aria-labelledby="realisations-titre">
-        <div className="container-b">
-          <div className="mb-8 md:mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[640px]">
-              <p className="section-tag text-bronze">Réalisations</p>
-              <h2 id="realisations-titre" className="section-title">
-                Des projets concrets, pas des maquettes
-              </h2>
-            </div>
-            <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
-              Tous les projets <Icon name="arrow-right" className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {caseStudies.map((c) => (
-              <article key={c.slug} className="card flex flex-col p-7">
-                <p className="mb-2 text-[12px] uppercase tracking-[1.5px] text-txt-muted">{c.sector}</p>
-                <h3 className="mb-3 font-outfit text-xl font-semibold text-white">{c.title}</h3>
-                <p className="mb-5 flex-1 text-[14.5px] leading-relaxed text-txt-secondary">{c.result}</p>
-                <Link href={`/portfolio#${c.slug}`} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-b hover:underline">
-                  Voir le projet <Icon name="arrow-right" className="h-4 w-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Zones */}
-      <section className="py-14 md:py-24" aria-labelledby="zones-titre">
-        <div className="container-b grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+      {/* Zones : sur téléphone, les villes défilent au doigt sur une ligne par département. */}
+      <section className="border-y border-bord py-10 md:py-24" aria-labelledby="zones-titre">
+        <div className="container-b grid gap-7 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-10">
           <div>
             <p className="section-tag text-emerald-b">Local</p>
-            <h2 id="zones-titre" className="section-title mb-5">
+            <h2 id="zones-titre" className="section-title mb-4 md:mb-5">
               Ton partenaire digital dans l&apos;Hérault et le Gard
             </h2>
-            <p className="mb-7 text-[17px] leading-relaxed text-txt-secondary">
+            <p className="text-base leading-relaxed text-txt-secondary md:mb-7 md:text-[17px]">
               Basé près de Montpellier, j&apos;accompagne les entreprises de la métropole, du littoral, du Biterrois, de Nîmes, d&apos;Alès et de
               l&apos;Uzège. Et à distance, partout en France.
             </p>
-            <Link href="/zones-intervention" className="btn-secondary">
+            <Link href="/zones-intervention" className="btn-secondary hidden md:inline-flex">
               Voir les zones d&apos;intervention
             </Link>
           </div>
-          <div className="space-y-6">
+          {/* min-w-0 : sans lui, la rangée qui défile élargit la colonne (et toute la page) à sa largeur. */}
+          <div className="min-w-0 space-y-5 md:space-y-6">
             {departments.map((d) => (
               <div key={d.name}>
                 <p className="mb-3 font-outfit text-[13px] font-semibold uppercase tracking-[1.5px] text-txt-primary">{d.label}</p>
-                <ul className="flex flex-wrap gap-2.5">
+                <ul className="scroll-row -mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
                   {zonesIn(d.name).map((z) => (
-                    <li key={z.slug}>
+                    <li key={z.slug} className="shrink-0">
                       <Link
                         href={`/zones-intervention/${z.slug}`}
                         className={
@@ -341,28 +434,55 @@ export default function Home() {
                 </ul>
               </div>
             ))}
+            <Link href="/zones-intervention" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline md:hidden">
+              Toutes les zones d&apos;intervention <Icon name="arrow-right" className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Communauté */}
-      <section className="border-y border-bord bg-nuit-deep py-14 md:py-24" aria-labelledby="communaute-titre">
+      {/* Blog et communauté : pour aller plus loin, dans une seule rubrique. */}
+      <section className="bg-nuit-light py-10 md:py-24" aria-labelledby="blog-titre">
         <div className="container-b">
-          <div className="card relative overflow-hidden p-8 md:p-12">
+          {posts.length > 0 && (
+            <>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
+                <div className="max-w-[640px]">
+                  <p className="section-tag text-emerald-b">Le blog</p>
+                  <h2 id="blog-titre" className="section-title">
+                    Guides pratiques pour les TPE
+                  </h2>
+                </div>
+                <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
+                  Tous les articles <Icon name="arrow-right" className="h-4 w-4" />
+                </Link>
+              </div>
+              {/* Téléphone : les articles défilent au doigt ; à partir de la tablette, trois colonnes. */}
+              <div className="scroll-row -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+                {posts.map((p) => (
+                  <div key={p.slug} className="flex w-[80%] shrink-0 snap-center md:w-auto [&>*]:w-full">
+                    <PostCard post={p} compact />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          <div className={`card relative overflow-hidden p-6 md:p-12 ${posts.length > 0 ? 'mt-10 md:mt-16' : ''}`}>
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-bronze via-emerald-b to-bronze" />
             <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
               <div>
                 <p className="section-tag text-bronze">Bientôt · Inscriptions ouvertes</p>
-                <h2 id="communaute-titre" className="section-title mb-4">
+                <h2 id={posts.length > 0 ? 'communaute-titre' : 'blog-titre'} className="mb-4 font-outfit text-2xl font-bold tracking-tight text-white md:text-4xl">
                   La communauté BabTech&nbsp;: apprendre le digital et l&apos;IA entre entrepreneurs
                 </h2>
-                <p className="mb-7 text-[17px] leading-relaxed text-txt-secondary">{community.intro}</p>
+                <p className="mb-7 hidden text-[17px] leading-relaxed text-txt-secondary sm:block">{community.intro}</p>
                 <Link href="/communaute" className="btn-bronze">
                   Rejoindre les membres fondateurs
                   <Icon name="arrow-right" className="h-4 w-4" />
                 </Link>
               </div>
-              <ul className="grid gap-3">
+              <ul className="hidden gap-3 lg:grid">
                 {community.formats.map((f) => (
                   <li key={f.title} className="flex items-center gap-3.5 rounded-xl border border-bord bg-white/[0.02] p-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bronze/[0.12] text-bronze">
@@ -377,43 +497,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Blog */}
-      {posts.length > 0 && (
-        <section className="py-14 md:py-24" aria-labelledby="blog-titre">
-          <div className="container-b">
-            <div className="mb-8 md:mb-12 flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-[640px]">
-                <p className="section-tag text-emerald-b">Le blog</p>
-                <h2 id="blog-titre" className="section-title">
-                  Guides pratiques pour les TPE
-                </h2>
-              </div>
-              <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
-                Tous les articles <Icon name="arrow-right" className="h-4 w-4" />
-              </Link>
-            </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              {posts.map((p) => (
-                <PostCard key={p.slug} post={p} compact />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* FAQ */}
-      <section className="border-t border-bord bg-nuit-light py-14 md:py-24" aria-labelledby="faq-titre">
-        <div className="container-b grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      {/* FAQ : questions repliées, les réponses restent dans la page (Google, IA). */}
+      <section className="border-t border-bord py-10 md:py-24" aria-labelledby="faq-titre">
+        <div className="container-b grid gap-7 lg:grid-cols-[1fr_1.6fr] lg:gap-10">
           <div>
             <p className="section-tag text-emerald-b">Questions fréquentes</p>
-            <h2 id="faq-titre" className="section-title mb-5">
+            <h2 id="faq-titre" className="section-title mb-4 md:mb-5">
               Tu te poses sûrement ces questions
             </h2>
             <Link href="/faq" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
               Toute la FAQ <Icon name="arrow-right" className="h-4 w-4" />
             </Link>
           </div>
-          <FaqList items={homeFaq} openFirst />
+          <FaqList items={homeFaq} />
         </div>
       </section>
 

@@ -106,6 +106,15 @@
     @apply bg-gradient-to-r from-emerald-b via-emerald-300 to-bronze bg-clip-text text-transparent;
   }
 
+  /* Rangée qui défile au doigt (téléphone) : sans barre de défilement, le dernier élément coupé montre qu'il y en a d'autres. */
+  .scroll-row {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
   /* FAQ en <details> natif : accessible et lisible sans JavaScript. */
   .faq-item summary {
     list-style: none;
