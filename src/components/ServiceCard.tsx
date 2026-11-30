@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Accent, Service } from '@/data/services'
+import { winWin, type Accent, type Service } from '@/data/services'
 import { fr } from '@/lib/typography'
 import { Icon } from './Icon'
 
@@ -27,8 +27,19 @@ export const accentStyles: Record<Accent, { bar: string; iconBg: string; text: s
 /**
  * `compact` (accueil) : sur téléphone, la carte garde le nom, la promesse et le prix ; le résumé complet
  * est sur la page du service. À partir de la tablette, la carte est identique partout.
+ * `price={false}` (accueil) : la formule win/win à la place du prix « à partir de ».
  */
-export function ServiceCard({ service, headingLevel = 'h3', compact = false }: { service: Service; headingLevel?: 'h2' | 'h3'; compact?: boolean }) {
+export function ServiceCard({
+  service,
+  headingLevel = 'h3',
+  compact = false,
+  price = true,
+}: {
+  service: Service
+  headingLevel?: 'h2' | 'h3'
+  compact?: boolean
+  price?: boolean
+}) {
   const a = accentStyles[service.accent]
   const Heading = headingLevel
   return (
@@ -48,7 +59,7 @@ export function ServiceCard({ service, headingLevel = 'h3', compact = false }: {
       <p className={`text-sm font-medium ${a.text} ${compact ? 'mb-4 flex-1 sm:mb-3 sm:flex-none' : 'mb-3'}`}>{service.promise}</p>
       <p className={`mb-6 flex-1 text-[14.5px] leading-relaxed text-txt-secondary ${compact ? 'hidden sm:block' : ''}`}>{fr(service.summary)}</p>
       <div className="flex items-center justify-between gap-3 border-t border-bord pt-4">
-        <span className="text-sm font-semibold text-txt-primary">{fr(service.priceLabel)}</span>
+        <span className="text-sm font-semibold text-txt-primary">{fr(price ? service.priceLabel : winWin.short)}</span>
         <span className={`inline-flex items-center gap-1 text-[13px] font-medium ${a.text}`}>
           Découvrir <Icon name="arrow-right" className="h-4 w-4" />
         </span>

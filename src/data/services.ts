@@ -569,6 +569,21 @@ export const turnkey = pick('site-reservation-location-saisonniere')
 export const transversal = pick('referencement-local-geo', 'accompagnement-formation-ia')
 
 /** Méthode commune à tous les projets. */
+/**
+ * Formule de paiement de toutes les offres (décision de Bastien, 30 novembre 2026) : une mensualité sans
+ * engagement plutôt qu'un gros chèque au départ. Le montant se définit avec chaque client : ne jamais en inventer.
+ * Les prix « à partir de » restent des repères de budget (pages de service, FAQ, blog), plus sur l'accueil.
+ */
+export const winWin = {
+  name: 'Offres win/win',
+  tagline: 'Tu paies tant que ça te rapporte. Sinon, tu arrêtes.',
+  short: 'Mensualité sans engagement',
+  intro:
+    "Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin. Pas de gros chèque au départ : une mensualité sans engagement, définie ensemble selon ton projet.",
+  priceNote:
+    "Offre win/win : plutôt qu'un gros chèque au départ, une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
+}
+
 export const process = [
   {
     title: 'Écoute',

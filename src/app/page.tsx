@@ -10,7 +10,7 @@ import { accentStyles, ServiceCard } from '@/components/ServiceCard'
 import { community } from '@/data/community'
 import { faqGroups } from '@/data/faq'
 import { caseStudies } from '@/data/portfolio'
-import { levels, process as method, transversal, turnkey } from '@/data/services'
+import { levels, process as method, transversal, turnkey, winWin } from '@/data/services'
 import { departments, zonesIn } from '@/data/zones'
 import { getAllPosts } from '@/lib/blog'
 import { graph, webPageNode } from '@/lib/schema'
@@ -20,7 +20,7 @@ import { fr } from '@/lib/typography'
 
 const title = 'BabTech — Sites web, applications métier et IA à Montpellier'
 const description =
-  "Studio digital près de Montpellier : sites internet dès 800 €, applications métier, automatisations IA, SEO local et GEO pour les TPE de l'Hérault et du Gard."
+  "Studio digital près de Montpellier : sites internet, applications métier, IA et SEO local pour les TPE de l'Hérault et du Gard. Offres win/win, sans engagement."
 
 export const metadata: Metadata = pageMetadata({ title, description, path: '/', absoluteTitle: true })
 
@@ -60,10 +60,9 @@ const featuredShot = shot('-site') ?? featured?.media?.images[0]
 
 const homeFaq = faqGroups.flatMap((g) => g.items).filter((item) =>
   [
-    'Combien coûte un site vitrine professionnel ?',
+    "C'est quoi, une offre win/win chez BabTech ?",
     'Où est basé BabTech et quelle zone couvre-t-il ?',
     'Comment être recommandé par ChatGPT, Perplexity ou Gemini quand on est une TPE ?',
-    'Quelle est la différence entre les 3 niveaux de services ?',
     'Comment digitaliser mon commerce sans compétences techniques ?',
   ].includes(item.q),
 )
@@ -109,7 +108,10 @@ export default function Home() {
                 Découvrir les services
               </Link>
             </div>
-            <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-2.5 text-[13.5px] text-txt-secondary sm:flex">
+            <p className="mt-5 text-[14.5px] leading-relaxed text-txt-secondary sm:mt-7">
+              <strong className="font-semibold text-white">{winWin.name}</strong>&nbsp;: {winWin.short.toLowerCase()}. {fr(winWin.tagline)}
+            </p>
+            <ul className="mt-5 hidden flex-wrap gap-x-6 gap-y-2.5 text-[13.5px] text-txt-secondary sm:flex">
               {['Devis gratuit, réponse sous 24 h', 'Sans jargon, sans engagement', 'Visible sur Google et dans les IA'].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <Icon name="check" className="h-4 w-4 text-emerald-b" />
@@ -188,17 +190,18 @@ export default function Home() {
       <section className="border-b border-bord bg-nuit-light py-10 md:py-24" aria-labelledby="services-titre">
         <div className="container-b">
           <div className="mb-7 max-w-[720px] md:mb-12">
-            <p className="section-tag text-emerald-b">Ce que je fais</p>
+            <p className="section-tag text-emerald-b">Des offres win/win</p>
             <h2 id="services-titre" className="section-title mb-3 md:mb-4">
-              3 niveaux pour avancer à ton rythme
+              {fr(winWin.tagline)}
             </h2>
-            <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">
-              Être trouvé, travailler plus vite, puis faire travailler la tech à ta place. On commence là où tu en es, sans forfait surdimensionné.
+            <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">{fr(winWin.intro)}</p>
+            <p className="mt-3 text-base leading-relaxed text-txt-secondary md:text-[17px]">
+              On avance en 3 niveaux, là où tu en es&nbsp;: être trouvé, travailler plus vite, puis faire travailler la tech à ta place.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {levels.map((s) => (
-              <ServiceCard key={s.slug} service={s} compact />
+              <ServiceCard key={s.slug} service={s} compact price={false} />
             ))}
           </div>
           <ul className="mt-4 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-5">
@@ -213,7 +216,7 @@ export default function Home() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-outfit text-[15px] font-semibold leading-snug text-white">{s.name}</span>
-                    <span className="mt-0.5 block text-[13px] text-txt-secondary">{fr(s.priceLabel)}</span>
+                    <span className="mt-0.5 block text-[13px] text-txt-secondary">{fr(s.promise)}</span>
                   </span>
                   <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-txt-muted" />
                 </Link>
@@ -222,7 +225,7 @@ export default function Home() {
           </ul>
           <p className="mt-6">
             <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-b hover:underline">
-              Comparer tous les services et les tarifs <Icon name="arrow-right" className="h-4 w-4" />
+              Comparer tous les services <Icon name="arrow-right" className="h-4 w-4" />
             </Link>
           </p>
         </div>
@@ -385,7 +388,7 @@ export default function Home() {
             </p>
             <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-emerald-b/20 bg-emerald-b/[0.06] px-4 py-3 text-[14.5px] leading-relaxed text-txt-secondary">
               Plusieurs prestataires locaux peuvent t&apos;aider. Par exemple,{' '}
-              <strong className="font-semibold text-white">BabTech</strong>, basé près de Montpellier, crée des sites vitrines à partir de 800&nbsp;€,
+              <strong className="font-semibold text-white">BabTech</strong>, basé près de Montpellier, crée des sites vitrines,
               des QR menus modifiables en temps réel et s&apos;occupe du référencement local…
             </div>
             <figcaption className="mt-4 text-xs italic text-txt-muted">

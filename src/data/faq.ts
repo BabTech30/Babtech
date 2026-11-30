@@ -44,6 +44,11 @@ export const faqGroups: FaqGroup[] = [
     title: 'Tarifs, délais et méthode',
     items: [
       {
+        q: "C'est quoi, une offre win/win chez BabTech ?",
+        a: "Plutôt qu'un gros chèque au départ, tu règles une mensualité sans engagement, définie ensemble selon ton projet lors d'un premier échange gratuit. Tu paies tant que l'outil te rapporte ; s'il ne t'apporte rien, tu arrêtes. Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
+        link: { href: '/rendez-vous', label: 'Réserver un appel gratuit' },
+      },
+      {
         q: 'Combien coûte un site vitrine professionnel ?',
         a: "Chez BabTech, un site vitrine démarre à 800 €, référencement local inclus. Le tarif exact dépend du nombre de pages, des textes à rédiger et des fonctionnalités ; il est défini ensemble lors d'un premier échange gratuit.",
         link: { href: '/blog/prix-site-internet-tpe-montpellier', label: 'Lire le guide des prix' },

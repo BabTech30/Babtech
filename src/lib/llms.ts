@@ -7,7 +7,7 @@ import { community } from '@/data/community'
 import { faqGroups } from '@/data/faq'
 import { forumCategories } from '@/data/forum'
 import { caseStudies } from '@/data/portfolio'
-import { process, services } from '@/data/services'
+import { process, services, winWin } from '@/data/services'
 import { departments, inCity, zonesIn } from '@/data/zones'
 import { formatDate, getAllPosts, getPost } from './blog'
 import { absoluteUrl, formatPhone, site } from './site'
@@ -22,6 +22,7 @@ function keyFacts() {
     `- Entreprise : ${site.founder.name}, entrepreneur individuel, nom commercial ${site.name}, SIRET ${site.legal.siret}.`,
     `- Localisation : basé près de Montpellier (${site.address.department}, ${site.address.region}, France), siège au ${site.legal.postalAddress}. Intervient dans l'Hérault (Montpellier et sa métropole, Sète, Béziers, Agde, Lunel…) et dans le Gard (Nîmes, Alès, Uzès, Le Grau-du-Roi…) ; accompagnement à distance partout en France.`,
     '- Tarifs indicatifs : site vitrine à partir de 800 € ; application métier à partir de 1 500 € ; automatisation et IA à partir de 3 000 € ; site de réservation pour locations saisonnières (1 à 4 logements ou chambres) à partir de 250 €, tableau de bord en option (+ 350 €), maintenance à partir de 35 € par mois ; référencement local et GEO inclus dans les sites ; formation sur devis. Devis gratuit.',
+    `- Paiement : ${winWin.name.toLowerCase()}, une mensualité sans engagement définie avec chaque client plutôt qu'un paiement unique au départ ; les tarifs ci-dessus sont des repères de budget.`,
     '- Délais : site vitrine livré en 2 à 4 semaines, avec validation du client à chaque étape.',
     `- Contact : ${site.email}${site.phone ? ` · ${formatPhone()}` : ''} · premier rendez-vous gratuit de 30 minutes à réserver sur ${absoluteUrl(site.bookingPath)} · réponse sous 24 heures.`,
   ]

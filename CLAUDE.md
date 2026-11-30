@@ -91,6 +91,9 @@ React 19, Tailwind CSS 3, TypeScript. Voir `README.md` pour les commandes et `do
 - Français, **tutoiement**, ton direct et concret, sans jargon (expliquer chaque terme technique en une phrase).
 - **Ne jamais inventer** de statistiques, d'études, de clients, de témoignages ou de résultats. Les ordres de grandeur sont
   présentés comme indicatifs. Aucune promesse de classement garanti.
+- Offres « win/win » (`winWin` dans `src/data/services.ts`) : toutes les offres se règlent par une mensualité sans
+  engagement, définie avec chaque client ; ne jamais inventer de montant. Pas de prix sur l'accueil ; les prix « à partir
+  de » restent des repères de budget sur les pages de service, la FAQ, le blog et les pages villes.
 - Faits sur BabTech : uniquement ceux de `src/lib/site.ts`, `src/data/*` et de la page À propos. Tarifs : dès 800 €
   (site), 1 500 € (application métier), 3 000 € (automatisation & IA) ; site de réservation pour locations saisonnières
   (1 à 4 logements) dès 250 €, tableau de bord en option (+ 350 €), maintenance dès 35 €/mois ; synchronisation des

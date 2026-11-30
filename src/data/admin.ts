@@ -22,7 +22,7 @@ export type AdminTask = {
   auto?: 'password-changed'
 }
 
-export const adminUpdatedAt = '2026-11-17'
+export const adminUpdatedAt = '2026-11-30'
 
 export const adminPhases: AdminPhase[] = [
   { id: 'site', title: 'Site prêt' },
@@ -489,6 +489,10 @@ export const adminDecisions = [
   {
     date: '2026-11-17',
     text: 'Guide « Dupliquer cette structure pour un autre projet » ajouté au dépôt (docs/DUPLIQUER.md) : ce qui se réutilise tel quel, ce qui se réécrit, les étapes.',
+  },
+  {
+    date: '2026-11-30',
+    text: "Offres win/win : toutes les offres se règlent par une mensualité sans engagement, définie avec chaque client. Plus de prix sur l'accueil ; les prix « à partir de » restent des repères sur les pages de service, la FAQ et le blog.",
   },
 ]
 
