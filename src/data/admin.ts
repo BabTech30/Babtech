@@ -492,7 +492,7 @@ export const adminDecisions = [
   },
   {
     date: '2026-12-01',
-    text: "Offres win/win : 99 € pour les maquettes de départ, puis une mensualité sans engagement, définie avec chaque client. Si le client arrête, son site n'est plus hébergé ; ses fichiers peuvent lui être remis moyennant quelques centaines d'euros. Plus de prix « à partir de » sur l'accueil ; ils restent des repères sur les pages de service, la FAQ et le blog.",
+    text: "Offres win/win : 99 € pour les maquettes de départ (déduits si le projet est lancé), puis une mensualité sans engagement, définie avec chaque client. Si le client arrête, son site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €. Plus de prix « à partir de » sur l'accueil ; ils restent des repères sur les pages de service, la FAQ et le blog.",
   },
 ]
 

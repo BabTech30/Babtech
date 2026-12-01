@@ -45,12 +45,12 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "C'est quoi, une offre win/win chez BabTech ?",
-        a: "Tu démarres à 99 € : Bastien prépare les maquettes de ton projet, et tu vois le résultat avant d'aller plus loin. Si elles te plaisent, on lance : plutôt qu'un gros chèque, tu règles une mensualité sans engagement, définie ensemble selon ton projet. Tu paies tant que l'outil te rapporte ; s'il ne t'apporte rien, tu arrêtes. Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
+        a: "Tu démarres à 99 € : Bastien prépare les maquettes de ton projet, et tu vois le résultat avant d'aller plus loin. Si elles te plaisent, on lance, et ces 99 € sont déduits de la suite : plutôt qu'un gros chèque, tu règles une mensualité sans engagement, définie ensemble selon ton projet. Tu paies tant que l'outil te rapporte ; s'il ne t'apporte rien, tu arrêtes. Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
         link: { href: '/rendez-vous', label: 'Réserver un appel gratuit' },
       },
       {
         q: "Que se passe-t-il si j'arrête de payer ma mensualité ?",
-        a: "Tu peux arrêter quand tu veux : il n'y a pas d'engagement de durée. Ton site n'est alors plus hébergé par BabTech, donc il n'est plus en ligne. Si tu veux le garder, Bastien peut te remettre les fichiers qui le constituent, moyennant quelques centaines d'euros.",
+        a: "Tu peux arrêter quand tu veux : il n'y a pas d'engagement de durée. Ton site n'est alors plus hébergé par BabTech, donc il n'est plus en ligne. Si tu veux le garder, Bastien peut te remettre les fichiers qui le constituent, pour 150 à 500 € selon le site.",
       },
       {
         q: 'Combien coûte un site vitrine professionnel ?',

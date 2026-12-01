@@ -91,11 +91,11 @@ React 19, Tailwind CSS 3, TypeScript. Voir `README.md` pour les commandes et `do
 - Français, **tutoiement**, ton direct et concret, sans jargon (expliquer chaque terme technique en une phrase).
 - **Ne jamais inventer** de statistiques, d'études, de clients, de témoignages ou de résultats. Les ordres de grandeur sont
   présentés comme indicatifs. Aucune promesse de classement garanti.
-- Offres « win/win » (`winWin` dans `src/data/services.ts`) : 99 € pour les maquettes de départ, puis une mensualité
-  sans engagement, définie avec chaque client ; ne jamais inventer de montant de mensualité. Si le client arrête, le site
-  n'est plus hébergé ; ses fichiers peuvent lui être remis moyennant quelques centaines d'euros. Sur l'accueil, seul le
-  démarrage à 99 € est chiffré ; les prix « à partir de » restent des repères de budget sur les pages de service, la FAQ,
-  le blog et les pages villes. Formation et référencement seul : sur devis.
+- Offres « win/win » (`winWin` dans `src/data/services.ts`) : 99 € pour les maquettes de départ (déduits si le projet
+  est lancé), puis une mensualité sans engagement, définie avec chaque client ; ne jamais inventer de montant de
+  mensualité. Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
+  Sur l'accueil, seuls ces deux montants sont chiffrés ; les prix « à partir de » restent des repères de budget sur les
+  pages de service, la FAQ, le blog et les pages villes. Formation et référencement seul : sur devis.
 - Faits sur BabTech : uniquement ceux de `src/lib/site.ts`, `src/data/*` et de la page À propos. Tarifs : dès 800 €
   (site), 1 500 € (application métier), 3 000 € (automatisation & IA) ; site de réservation pour locations saisonnières
   (1 à 4 logements) dès 250 €, tableau de bord en option (+ 350 €), maintenance dès 35 €/mois ; synchronisation des

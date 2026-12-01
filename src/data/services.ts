@@ -571,9 +571,9 @@ export const transversal = pick('referencement-local-geo', 'accompagnement-forma
 /** Méthode commune à tous les projets. */
 /**
  * Formule de paiement des offres (décisions de Bastien, 30 novembre et 1er décembre 2026) :
- * 99 € pour les maquettes de départ, puis une mensualité sans engagement plutôt qu'un gros chèque.
+ * 99 € pour les maquettes de départ (déduits si le projet est lancé), puis une mensualité sans engagement plutôt qu'un gros chèque.
  * Le montant de la mensualité se définit avec chaque client : ne jamais en inventer.
- * Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis moyennant quelques centaines d'euros.
+ * Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
  * Les prix « à partir de » restent des repères de budget (pages de service, FAQ, blog), plus sur l'accueil.
  */
 export const winWin = {
@@ -586,7 +586,7 @@ export const winWin = {
   steps: [
     {
       title: '99 € pour démarrer',
-      desc: "Je prépare les maquettes de ton projet. Tu vois le résultat avant d'aller plus loin.",
+      desc: "Je prépare les maquettes de ton projet. Tu vois le résultat avant d'aller plus loin, et les 99 € sont déduits si on lance.",
     },
     {
       title: 'Une mensualité sans engagement',
@@ -594,11 +594,11 @@ export const winWin = {
     },
     {
       title: 'Tu arrêtes quand tu veux',
-      desc: "Si ça ne te rapporte rien, tu arrêtes. Ton site n'est alors plus hébergé ; tu peux en récupérer les fichiers moyennant quelques centaines d'euros.",
+      desc: "Si ça ne te rapporte rien, tu arrêtes. Ton site n'est alors plus hébergé ; tu peux en récupérer les fichiers pour 150 à 500 €.",
     },
   ],
   priceNote:
-    "Offre win/win : 99 € pour les maquettes de départ, puis une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
+    "Offre win/win : 99 € pour les maquettes de départ (déduits si on lance), puis une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
 }
 
 export const process = [
