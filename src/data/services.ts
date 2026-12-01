@@ -570,18 +570,35 @@ export const transversal = pick('referencement-local-geo', 'accompagnement-forma
 
 /** Méthode commune à tous les projets. */
 /**
- * Formule de paiement de toutes les offres (décision de Bastien, 30 novembre 2026) : une mensualité sans
- * engagement plutôt qu'un gros chèque au départ. Le montant se définit avec chaque client : ne jamais en inventer.
+ * Formule de paiement des offres (décisions de Bastien, 30 novembre et 1er décembre 2026) :
+ * 99 € pour les maquettes de départ, puis une mensualité sans engagement plutôt qu'un gros chèque.
+ * Le montant de la mensualité se définit avec chaque client : ne jamais en inventer.
+ * Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis moyennant quelques centaines d'euros.
  * Les prix « à partir de » restent des repères de budget (pages de service, FAQ, blog), plus sur l'accueil.
  */
 export const winWin = {
   name: 'Offres win/win',
   tagline: 'Tu paies tant que ça te rapporte. Sinon, tu arrêtes.',
+  hook: '99 € pour démarrer, puis une mensualité sans engagement.',
   short: 'Mensualité sans engagement',
-  intro:
-    "Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin. Pas de gros chèque au départ : une mensualité sans engagement, définie ensemble selon ton projet.",
+  start: '99 € : les maquettes de départ',
+  intro: "Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
+  steps: [
+    {
+      title: '99 € pour démarrer',
+      desc: "Je prépare les maquettes de ton projet. Tu vois le résultat avant d'aller plus loin.",
+    },
+    {
+      title: 'Une mensualité sans engagement',
+      desc: 'Les maquettes te plaisent ? On lance. Pas de gros chèque : le montant se définit ensemble, selon ton projet.',
+    },
+    {
+      title: 'Tu arrêtes quand tu veux',
+      desc: "Si ça ne te rapporte rien, tu arrêtes. Ton site n'est alors plus hébergé ; tu peux en récupérer les fichiers moyennant quelques centaines d'euros.",
+    },
+  ],
   priceNote:
-    "Offre win/win : plutôt qu'un gros chèque au départ, une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
+    "Offre win/win : 99 € pour les maquettes de départ, puis une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
 }
 
 export const process = [

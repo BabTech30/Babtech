@@ -61,6 +61,7 @@ const featuredShot = shot('-site') ?? featured?.media?.images[0]
 const homeFaq = faqGroups.flatMap((g) => g.items).filter((item) =>
   [
     "C'est quoi, une offre win/win chez BabTech ?",
+    "Que se passe-t-il si j'arrête de payer ma mensualité ?",
     'Où est basé BabTech et quelle zone couvre-t-il ?',
     'Comment être recommandé par ChatGPT, Perplexity ou Gemini quand on est une TPE ?',
     'Comment digitaliser mon commerce sans compétences techniques ?',
@@ -109,7 +110,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="mt-5 text-[14.5px] leading-relaxed text-txt-secondary sm:mt-7">
-              <strong className="font-semibold text-white">{winWin.name}</strong>&nbsp;: {winWin.short.toLowerCase()}. {fr(winWin.tagline)}
+              <strong className="font-semibold text-white">{winWin.name}</strong>&nbsp;: {fr(winWin.hook)}
             </p>
             <ul className="mt-5 hidden flex-wrap gap-x-6 gap-y-2.5 text-[13.5px] text-txt-secondary sm:flex">
               {['Devis gratuit, réponse sous 24 h', 'Sans jargon, sans engagement', 'Visible sur Google et dans les IA'].map((item) => (
@@ -189,16 +190,35 @@ export default function Home() {
       {/* Services : les 3 niveaux en cartes, les 3 autres en liens courts. */}
       <section className="border-b border-bord bg-nuit-light py-10 md:py-24" aria-labelledby="services-titre">
         <div className="container-b">
-          <div className="mb-7 max-w-[720px] md:mb-12">
+          <div className="mb-6 max-w-[720px] md:mb-9">
             <p className="section-tag text-emerald-b">Des offres win/win</p>
             <h2 id="services-titre" className="section-title mb-3 md:mb-4">
               {fr(winWin.tagline)}
             </h2>
             <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">{fr(winWin.intro)}</p>
-            <p className="mt-3 text-base leading-relaxed text-txt-secondary md:text-[17px]">
-              On avance en 3 niveaux, là où tu en es&nbsp;: être trouvé, travailler plus vite, puis faire travailler la tech à ta place.
-            </p>
           </div>
+
+          {/* La formule en trois étapes, y compris ce qui se passe si le client arrête : pas de piège. */}
+          <ol className="mb-8 grid gap-3 md:mb-12 md:grid-cols-3 md:gap-5">
+            {winWin.steps.map((step, i) => (
+              <li key={step.title} className="flex gap-3.5 rounded-2xl border border-emerald-b/20 bg-emerald-b/[0.05] p-4 md:block md:p-6">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-b font-outfit text-sm font-bold text-[#0a1a10] md:mb-4"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="mb-1 font-outfit text-[17px] font-semibold leading-snug text-white md:text-lg">{fr(step.title)}</p>
+                  <p className="text-[14.5px] leading-relaxed text-txt-secondary">{fr(step.desc)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mb-5 max-w-[720px] text-base leading-relaxed text-txt-secondary md:mb-7 md:text-[17px]">
+            On avance en 3 niveaux, là où tu en es&nbsp;: être trouvé, travailler plus vite, puis faire travailler la tech à ta place.
+          </p>
           <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {levels.map((s) => (
               <ServiceCard key={s.slug} service={s} compact price={false} />
