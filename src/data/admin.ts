@@ -492,7 +492,7 @@ export const adminDecisions = [
   },
   {
     date: '2026-12-01',
-    text: "Offres win/win : 99 € pour les maquettes de départ (déduits si le projet est lancé), puis une mensualité sans engagement, définie avec chaque client. Si le client arrête, son site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €. Plus de prix « à partir de » sur l'accueil ; ils restent des repères sur les pages de service, la FAQ et le blog.",
+    text: "Offres win/win des sites (vitrine et réservation) : 99 € pour les maquettes de départ, déduits si le projet est lancé ; création sur devis ; puis abonnement sans engagement, Essentiel 50 €, Croissance 100 €, Pilotage 150 € par mois. Si le client arrête, son site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €. L'ancienne maintenance à 35 € par mois et le tableau de bord en option à 350 € sont remplacés par ces forfaits. Applications métier et automatisation IA : sur mesure.",
   },
 ]
 

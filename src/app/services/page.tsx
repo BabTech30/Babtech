@@ -6,7 +6,8 @@ import { JsonLd } from '@/components/JsonLd'
 import { PageHero } from '@/components/PageHero'
 import { ProcessSteps } from '@/components/ProcessSteps'
 import { accentStyles } from '@/components/ServiceCard'
-import { levels, services, transversal, turnkey, winWin } from '@/data/services'
+import { Plans } from '@/components/Plans'
+import { hasPlans, levels, services, transversal, turnkey, winWin } from '@/data/services'
 import { graph, webPageNode } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
@@ -75,8 +76,15 @@ export default function ServicesPage() {
                 <p className={`mb-5 font-medium ${a.text}`}>{s.name}</p>
                 <p className="mb-7 text-base leading-[1.8] text-txt-secondary">{fr(s.lead)}</p>
                 <p className="mb-1 font-outfit text-[28px] font-bold text-white">{fr(s.priceLabel)}</p>
-                <p className="mb-2 text-[13px] text-txt-muted">{fr(s.priceNote)}</p>
-                <p className="mb-7 text-[13px] leading-relaxed text-txt-secondary">{fr(winWin.priceNote)}</p>
+                <p className={`text-[13px] text-txt-muted ${hasPlans(s.slug) ? 'mb-2' : 'mb-7'}`}>{fr(s.priceNote)}</p>
+                {hasPlans(s.slug) && (
+                  <p className="mb-7 text-[13px] leading-relaxed text-txt-secondary">
+                    {fr(winWin.priceNote)}{' '}
+                    <a href="#forfaits" className="font-medium text-emerald-b hover:underline">
+                      Voir les forfaits
+                    </a>
+                  </p>
+                )}
                 <Link href={`/services/${s.slug}`} className="btn-secondary">
                   Tout savoir sur ce service
                   <Icon name="arrow-right" className="h-4 w-4" />
@@ -106,6 +114,12 @@ export default function ServicesPage() {
           </section>
         )
       })}
+
+      <section className="border-t border-bord bg-nuit-deep py-16 md:py-20" aria-labelledby="forfaits">
+        <div className="container-b">
+          <Plans />
+        </div>
+      </section>
 
       <section className="border-t border-bord py-16 md:py-20" aria-labelledby="transversal-titre">
         <div className="container-b">

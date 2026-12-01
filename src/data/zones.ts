@@ -942,7 +942,7 @@ export const zones: Zone[] = [
       },
       {
         q: "Je tiens une chambre d'hôtes dans le centre historique de Pézenas : un site de réservation vaut-il le coup ?",
-        a: "Oui, si tu veux recevoir en direct les voyageurs qui reviennent ou qui te trouvent autrement que par les plateformes : sur ces séjours, pas de commission. Le site démarre à 250 € pour 1 à 4 chambres, avec un tableau de bord en option (+ 350 €). Tes calendriers se synchronisent par iCal avec Airbnb et Booking.com toutes les quelques heures, ce n'est pas instantané : on convient donc ensemble d'une règle pour les réservations de dernière minute.",
+        a: "Oui, si tu veux recevoir en direct les voyageurs qui reviennent ou qui te trouvent autrement que par les plateformes : sur ces séjours, pas de commission. Le site démarre à 250 € pour 1 à 4 chambres, puis un abonnement sans engagement dès 50 € par mois. Tes calendriers se synchronisent par iCal avec Airbnb et Booking.com toutes les quelques heures, ce n'est pas instantané : on convient donc ensemble d'une règle pour les réservations de dernière minute.",
       },
     ],
     nearby: ['marseillan', 'agde', 'clermont-l-herault'],
@@ -1050,7 +1050,7 @@ export const zones: Zone[] = [
       },
       {
         q: 'Je loue un appartement à Nîmes, surtout pendant les ferias : un site de réservation en direct, ça vaut le coup ?',
-        a: 'Oui, si tu veux fidéliser les voyageurs qui reviennent et moins dépendre des plateformes. Je crée un site de réservation pour 1 à 4 logements dès 250 €, avec tes calendriers Airbnb et Booking.com synchronisés par iCal (un lien de calendrier standard) et mis à jour toutes les quelques heures. Le tableau de bord pour suivre tes réservations est en option (+ 350 €), et la maintenance démarre à 35 € par mois.',
+        a: 'Oui, si tu veux fidéliser les voyageurs qui reviennent et moins dépendre des plateformes. Je crée un site de réservation pour 1 à 4 logements dès 250 €, avec tes calendriers Airbnb et Booking.com synchronisés par iCal (un lien de calendrier standard) et mis à jour toutes les quelques heures. Ensuite, un abonnement sans engagement, dès 50 € par mois, couvre la mise en ligne et le suivi ; le tableau de bord pour suivre tes réservations fait partie du forfait à 150 € par mois.',
       },
       {
         q: "Comment faire pour qu'une IA recommande mon commerce nîmois ?",
@@ -1165,7 +1165,7 @@ export const zones: Zone[] = [
     faq: [
       {
         q: "J'ai un gîte près d'Uzès, déjà loué sur Airbnb : pourquoi ajouter mon propre site de réservation ?",
-        a: "Pour accueillir en direct tes habitués et ceux qui te découvrent par le bouche-à-oreille, sans laisser de commission à une plateforme. Ton site s'ajoute à Airbnb, il ne le remplace pas : les disponibilités s'échangent par iCal, avec un décalage de quelques heures, et une règle simple, convenue ensemble, encadre les arrivées de dernière minute. Compte 250 € pour démarrer, et 350 € de plus pour le tableau de bord en option.",
+        a: "Pour accueillir en direct tes habitués et ceux qui te découvrent par le bouche-à-oreille, sans laisser de commission à une plateforme. Ton site s'ajoute à Airbnb, il ne le remplace pas : les disponibilités s'échangent par iCal, avec un décalage de quelques heures, et une règle simple, convenue ensemble, encadre les arrivées de dernière minute. Compte 250 € pour démarrer, puis un abonnement sans engagement dès 50 € par mois ; le tableau de bord fait partie du forfait à 150 € par mois.",
       },
       {
         q: 'Je suis trufficulteur ou restaurateur à Uzès : comment profiter de la saison de la truffe en ligne ?',

@@ -11,7 +11,8 @@ import { ProcessSteps } from '@/components/ProcessSteps'
 import { PostCard } from '@/components/PostCard'
 import { accentStyles, ServiceCard } from '@/components/ServiceCard'
 import { getCaseStudy } from '@/data/portfolio'
-import { getService, services, winWin, type ServiceSlug } from '@/data/services'
+import { Plans } from '@/components/Plans'
+import { getService, hasPlans, services, winWin, type ServiceSlug } from '@/data/services'
 import { departments, inCity, zonesIn } from '@/data/zones'
 import { getAllPosts } from '@/lib/blog'
 import { faqNode, graph, serviceNode, webPageNode } from '@/lib/schema'
@@ -86,10 +87,10 @@ export default async function ServicePage({ params }: Props) {
           <FactsCard
             facts={[
               { label: 'Tarif', value: service.priceLabel },
-              ...(service.priceFrom
+              ...(hasPlans(service.slug)
                 ? [
                     { label: 'Pour démarrer', value: winWin.start },
-                    { label: 'Ensuite', value: winWin.short },
+                    { label: 'Ensuite', value: winWin.then },
                   ]
                 : []),
               ...(service.duration ? [{ label: 'Délai', value: service.duration }] : []),
@@ -135,7 +136,7 @@ export default async function ServicePage({ params }: Props) {
                 <dt className="text-txt-muted">Tarif</dt>
                 <dd className="font-outfit text-2xl font-bold text-white">{fr(service.priceLabel)}</dd>
                 <dd className="mt-1 text-[13px] text-txt-muted">{fr(service.priceNote)}</dd>
-                {service.priceFrom && <dd className="mt-2 text-[13px] leading-relaxed text-txt-secondary">{fr(winWin.priceNote)}</dd>}
+                {hasPlans(service.slug) && <dd className="mt-2 text-[13px] leading-relaxed text-txt-secondary">{fr(winWin.priceNote)}</dd>}
               </div>
               {service.duration && (
                 <div>
@@ -202,6 +203,15 @@ export default async function ServicePage({ params }: Props) {
           <ProcessSteps />
         </div>
       </section>
+
+      {/* Forfaits mensuels : sites seulement */}
+      {hasPlans(service.slug) && (
+        <section className="border-t border-bord py-16 md:py-20" aria-labelledby="forfaits">
+          <div className="container-b">
+            <Plans />
+          </div>
+        </section>
+      )}
 
       {/* Réalisation liée */}
       {caseStudy && (

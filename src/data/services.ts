@@ -304,16 +304,16 @@ export const services: Service[] = [
     name: 'Site de réservation pour locations saisonnières',
     promise: 'Tes réservations en direct. Sans commission.',
     summary:
-      'Site de réservation pour 1 à 4 logements ou chambres : réservation en direct, e-mail de confirmation, calendriers synchronisés avec Airbnb et Booking.com. À partir de 250 €, tableau de bord en option.',
+      'Site de réservation pour 1 à 4 logements ou chambres : réservation en direct, e-mail de confirmation, calendriers synchronisés avec Airbnb et Booking.com. À partir de 250 €, puis un abonnement sans engagement dès 50 € par mois.',
     metaTitle: 'Site de réservation pour location saisonnière à Montpellier',
     metaDescription:
       'Loue en direct, sans commission : site de réservation pour 1 à 4 logements, e-mail de confirmation, synchro Airbnb et Booking.com. Dès 250 €.',
     h1: "Site de réservation pour tes locations saisonnières dans l'Hérault et le Gard",
     lead:
-      "Airbnb et Booking.com t'amènent des voyageurs, mais prennent une commission sur chaque séjour. Avec ton propre site, tes voyageurs réservent en direct et reçoivent un e-mail de confirmation, et tes calendriers restent synchronisés avec Airbnb et Booking.com si tu y loues aussi. Pour 1 à 4 logements ou chambres, à partir de 250 €, avec un tableau de bord en option.",
+      "Airbnb et Booking.com t'amènent des voyageurs, mais prennent une commission sur chaque séjour. Avec ton propre site, tes voyageurs réservent en direct et reçoivent un e-mail de confirmation, et tes calendriers restent synchronisés avec Airbnb et Booking.com si tu y loues aussi. Pour 1 à 4 logements ou chambres, à partir de 250 €, puis un abonnement sans engagement dès 50 € par mois.",
     priceFrom: 250,
     priceLabel: 'À partir de 250 €',
-    priceNote: 'Tableau de bord en option : + 350 €. Maintenance à partir de 35 € par mois. Assistance, améliorations et personnalisation sur devis.',
+    priceNote: 'Puis un abonnement sans engagement, de 50 à 150 € par mois : hébergement et suivi, tableau de bord avec le forfait Pilotage. Personnalisation sur devis.',
     audience: [
       "Tu loues un appartement, une maison, un gîte ou quelques chambres d'hôtes : jusqu'à 4 logements ou chambres.",
       'Tu laisses une commission aux plateformes sur chaque séjour, même quand un voyageur revient chez toi.',
@@ -335,16 +335,16 @@ export const services: Service[] = [
         desc: "Si tu loues aussi sur ces plateformes, une nuit réservée d'un côté se ferme de l'autre. Ce n'est pas instantané : Airbnb se met à jour toutes les 3 heures, Booking.com toutes les 2 heures.",
       },
       {
-        title: 'Un tableau de bord simple et efficace (en option)',
-        desc: "Pour 350 € de plus : tes réservations, ton calendrier et le nombre de visites de ton site en un coup d'œil, sur ton téléphone comme sur ton ordinateur.",
+        title: 'Un tableau de bord simple et efficace (forfait Pilotage)',
+        desc: "Avec le forfait Pilotage, à 150 € par mois : tes réservations, ton calendrier et le nombre de visites de ton site en un coup d'œil, sur ton téléphone comme sur ton ordinateur.",
       },
       {
         title: 'Photos et textes modifiables par toi',
-        desc: 'Depuis le tableau de bord, tu changes une photo ou une description toi-même, sans compétence technique et sans attendre personne.',
+        desc: 'Avec le tableau de bord (forfait Pilotage), tu changes une photo ou une description toi-même, sans compétence technique et sans attendre personne.',
       },
       {
         title: 'Maintenance et assistance',
-        desc: "À partir de 35 € par mois, ton site est suivi et maintenu. Besoin d'une amélioration ou d'une fonction sur mesure ? On en parle, sur devis.",
+        desc: "Avec ton abonnement, dès 50 € par mois, ton site est hébergé, suivi et maintenu. Besoin d'une amélioration ou d'une fonction sur mesure ? On en parle, sur devis.",
       },
     ],
     extras: [
@@ -358,7 +358,7 @@ export const services: Service[] = [
     faq: [
       {
         q: 'Combien coûte un site de réservation pour ma location ?',
-        a: "Le site de réservation démarre à 250 €. Le tableau de bord est en option : 350 € de plus. La maintenance démarre à 35 € par mois ; l'assistance, les améliorations et la personnalisation sont sur devis. Tu reçois un devis clair avant de t'engager.",
+        a: "Tu démarres par des maquettes à 99 €, déduits si on lance. La création du site démarre à 250 €. Ensuite, un abonnement sans engagement : 50, 100 ou 150 € par mois selon le forfait ; le tableau de bord fait partie du forfait Pilotage. Les améliorations et la personnalisation sont sur devis. Tu reçois un devis clair avant de t'engager.",
       },
       {
         q: 'Pour combien de logements ou de chambres ?',
@@ -570,36 +570,77 @@ export const transversal = pick('referencement-local-geo', 'accompagnement-forma
 
 /** Méthode commune à tous les projets. */
 /**
- * Formule de paiement des offres (décisions de Bastien, 30 novembre et 1er décembre 2026) :
- * 99 € pour les maquettes de départ (déduits si le projet est lancé), puis une mensualité sans engagement plutôt qu'un gros chèque.
- * Le montant de la mensualité se définit avec chaque client : ne jamais en inventer.
- * Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
- * Les prix « à partir de » restent des repères de budget (pages de service, FAQ, blog), plus sur l'accueil.
+ * Formule « win/win » des sites (site vitrine et site de réservation), décisions de Bastien du 30 novembre au
+ * 2 décembre 2026 :
+ *  1. 99 € pour les maquettes de départ, déduits si le projet est lancé ;
+ *  2. la création, sur devis (les prix « à partir de » sont des repères de budget) ;
+ *  3. un abonnement mensuel sans engagement : hébergement, suivi, modifications (`plans` ci-dessous).
+ * Si le client arrête l'abonnement, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
+ * Applications métier et automatisation IA : prix sur mesure, hors formule. Ne jamais inventer d'autre montant.
  */
 export const winWin = {
   name: 'Offres win/win',
-  tagline: 'Tu paies tant que ça te rapporte. Sinon, tu arrêtes.',
-  hook: '99 € pour démarrer, puis une mensualité sans engagement.',
-  short: 'Mensualité sans engagement',
+  tagline: "Tu vois avant de t'engager. Tu arrêtes quand tu veux.",
+  hook: '99 € pour voir tes maquettes, puis un abonnement sans engagement dès 50 € par mois.',
+  short: 'Abonnement sans engagement',
+  custom: 'Sur mesure · devis gratuit',
   start: '99 € : les maquettes de départ',
+  then: 'Abonnement dès 50 € par mois',
   intro: "Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
   steps: [
     {
       title: '99 € pour démarrer',
-      desc: "Je prépare les maquettes de ton projet. Tu vois le résultat avant d'aller plus loin, et les 99 € sont déduits si on lance.",
+      desc: "Je prépare les maquettes de ton site. Tu vois le résultat avant d'aller plus loin, et les 99 € sont déduits si on lance.",
     },
     {
-      title: 'Une mensualité sans engagement',
-      desc: 'Les maquettes te plaisent ? On lance. Pas de gros chèque : le montant se définit ensemble, selon ton projet.',
+      title: 'Un prix fixé avant de lancer',
+      desc: 'Les maquettes te plaisent ? Tu reçois un devis clair pour la création de ton site. Pas de mauvaise surprise.',
     },
     {
-      title: 'Tu arrêtes quand tu veux',
-      desc: "Si ça ne te rapporte rien, tu arrêtes. Ton site n'est alors plus hébergé ; tu peux en récupérer les fichiers pour 150 à 500 €.",
+      title: 'Un abonnement sans engagement',
+      desc: 'Ton site est hébergé, suivi et mis à jour, dès 50 € par mois. Tu arrêtes quand tu veux.',
     },
   ],
+  exit: "Si tu arrêtes l'abonnement, ton site n'est plus hébergé ; tu peux en récupérer les fichiers pour 150 à 500 €.",
   priceNote:
-    "Offre win/win : 99 € pour les maquettes de départ (déduits si on lance), puis une mensualité sans engagement, définie ensemble. Les prix affichés sont des repères de budget.",
+    'Offre win/win : 99 € pour les maquettes de départ (déduits si on lance), puis un abonnement sans engagement, de 50 à 150 € par mois.',
 }
+
+/** Offres concernées par la formule win/win et les forfaits mensuels. */
+const PLAN_SERVICES: ServiceSlug[] = ['creation-site-internet', 'site-reservation-location-saisonniere']
+export const hasPlans = (slug: ServiceSlug) => PLAN_SERVICES.includes(slug)
+
+/** Forfaits mensuels des sites, sans engagement. Chaque forfait reprend le précédent et ajoute ses propres lignes. */
+export const plans = [
+  {
+    name: 'Essentiel',
+    price: 50,
+    pitch: 'Ton site reste en ligne, sûr et à jour.',
+    features: ['Hébergement, sécurité, sauvegardes et corrections', '1 modification de textes ou de photos par mois'],
+  },
+  {
+    name: 'Croissance',
+    price: 100,
+    pitch: 'Ta visibilité locale est suivie chaque mois.',
+    features: [
+      'Tout le forfait Essentiel',
+      '3 modifications de textes ou de photos par mois',
+      'Suivi de ton référencement local : fiche Google et rapport mensuel',
+    ],
+  },
+  {
+    name: 'Pilotage',
+    price: 150,
+    pitch: 'Tu vois ce que ton site te rapporte.',
+    badge: 'Le plus complet',
+    features: [
+      'Tout le forfait Croissance',
+      '5 modifications par mois, traitées en priorité',
+      'Tableau de bord : demandes, visites, QR codes et rendez-vous',
+      'Point mensuel de 30 minutes avec Bastien',
+    ],
+  },
+]
 
 export const process = [
   {

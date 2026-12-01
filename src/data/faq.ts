@@ -45,11 +45,16 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "C'est quoi, une offre win/win chez BabTech ?",
-        a: "Tu démarres à 99 € : Bastien prépare les maquettes de ton projet, et tu vois le résultat avant d'aller plus loin. Si elles te plaisent, on lance, et ces 99 € sont déduits de la suite : plutôt qu'un gros chèque, tu règles une mensualité sans engagement, définie ensemble selon ton projet. Tu paies tant que l'outil te rapporte ; s'il ne t'apporte rien, tu arrêtes. Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
-        link: { href: '/rendez-vous', label: 'Réserver un appel gratuit' },
+        a: "Pour un site, tu démarres à 99 € : Bastien prépare les maquettes, et tu vois le résultat avant d'aller plus loin. Si elles te plaisent, tu reçois un devis clair pour la création, et les 99 € en sont déduits. Une fois le site en ligne, un abonnement sans engagement couvre l'hébergement, le suivi et les modifications : 50, 100 ou 150 € par mois selon le forfait. Tu arrêtes quand tu veux. Le but : t'accompagner avec des outils qui te ressemblent et dont tu as vraiment besoin.",
+        link: { href: '/services#forfaits', label: 'Voir les 3 forfaits' },
       },
       {
-        q: "Que se passe-t-il si j'arrête de payer ma mensualité ?",
+        q: 'Que comprennent les forfaits mensuels pour un site ?',
+        a: "Essentiel, à 50 € par mois : hébergement, sécurité, sauvegardes, corrections et 1 modification de textes ou de photos par mois. Croissance, à 100 € par mois : 3 modifications par mois et le suivi de ton référencement local (fiche Google, rapport mensuel). Pilotage, à 150 € par mois : 5 modifications traitées en priorité, un tableau de bord (demandes, visites, QR codes, rendez-vous) et un point mensuel de 30 minutes avec Bastien. Tous sont sans engagement.",
+        link: { href: '/services#forfaits', label: 'Comparer les forfaits' },
+      },
+      {
+        q: "Que se passe-t-il si j'arrête mon abonnement ?",
         a: "Tu peux arrêter quand tu veux : il n'y a pas d'engagement de durée. Ton site n'est alors plus hébergé par BabTech, donc il n'est plus en ligne. Si tu veux le garder, Bastien peut te remettre les fichiers qui le constituent, pour 150 à 500 € selon le site.",
       },
       {
@@ -64,7 +69,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'BabTech propose-t-il un site de réservation pour les locations saisonnières ?',
-        a: "Oui, pour 1 à 4 logements ou chambres (location type Airbnb, gîte, chambres d'hôtes) : réservation en direct sans commission, e-mail de confirmation et calendriers synchronisés avec Airbnb et Booking.com si besoin. Le site démarre à 250 €, le tableau de bord en option coûte 350 € de plus, et la maintenance démarre à 35 € par mois.",
+        a: "Oui, pour 1 à 4 logements ou chambres (location type Airbnb, gîte, chambres d'hôtes) : réservation en direct sans commission, e-mail de confirmation et calendriers synchronisés avec Airbnb et Booking.com si besoin. Le site démarre à 250 €, puis un abonnement sans engagement couvre l'hébergement et le suivi : de 50 à 150 € par mois, le tableau de bord faisant partie du forfait à 150 €.",
         link: { href: '/services/site-reservation-location-saisonniere', label: "Voir l'offre" },
       },
       {
@@ -87,7 +92,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Que se passe-t-il après la mise en ligne de mon site ?',
-        a: "Tu repars avec une prise en main courte, pour être autonome sur l'essentiel, et Bastien reste disponible après la livraison : le projet ne s'arrête pas à la mise en ligne. Pour les sites de réservation, une maintenance est proposée à partir de 35 € par mois ; les améliorations et les fonctions sur mesure se font sur devis.",
+        a: "Tu repars avec une prise en main courte, pour être autonome sur l'essentiel, et Bastien reste disponible après la livraison : le projet ne s'arrête pas à la mise en ligne. Pour les sites, un abonnement sans engagement couvre l'hébergement, le suivi et les modifications, dès 50 € par mois ; les fonctions sur mesure se font sur devis.",
       },
       {
         q: 'À qui faire appel pour digitaliser une TPE sans budget de grande entreprise ?',

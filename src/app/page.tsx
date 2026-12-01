@@ -61,7 +61,7 @@ const featuredShot = shot('-site') ?? featured?.media?.images[0]
 const homeFaq = faqGroups.flatMap((g) => g.items).filter((item) =>
   [
     "C'est quoi, une offre win/win chez BabTech ?",
-    "Que se passe-t-il si j'arrête de payer ma mensualité ?",
+    "Que se passe-t-il si j'arrête mon abonnement ?",
     'Où est basé BabTech et quelle zone couvre-t-il ?',
     'Comment être recommandé par ChatGPT, Perplexity ou Gemini quand on est une TPE ?',
     'Comment digitaliser mon commerce sans compétences techniques ?',
@@ -198,8 +198,8 @@ export default function Home() {
             <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">{fr(winWin.intro)}</p>
           </div>
 
-          {/* La formule en trois étapes, y compris ce qui se passe si le client arrête : pas de piège. */}
-          <ol className="mb-8 grid gap-3 md:mb-12 md:grid-cols-3 md:gap-5">
+          {/* La formule des sites en trois étapes, puis ce qui se passe si le client arrête : pas de piège. */}
+          <ol className="mb-4 grid gap-3 md:grid-cols-3 md:gap-5">
             {winWin.steps.map((step, i) => (
               <li key={step.title} className="flex gap-3.5 rounded-2xl border border-emerald-b/20 bg-emerald-b/[0.05] p-4 md:block md:p-6">
                 <span
@@ -215,6 +215,12 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="mb-8 max-w-[760px] text-[14px] leading-relaxed text-txt-secondary md:mb-12">
+            {fr(winWin.exit)}{' '}
+            <Link href="/services#forfaits" className="font-medium text-emerald-b hover:underline">
+              Voir les 3 forfaits
+            </Link>
+          </p>
 
           <p className="mb-5 max-w-[720px] text-base leading-relaxed text-txt-secondary md:mb-7 md:text-[17px]">
             On avance en 3 niveaux, là où tu en es&nbsp;: être trouvé, travailler plus vite, puis faire travailler la tech à ta place.

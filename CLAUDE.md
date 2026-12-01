@@ -91,14 +91,15 @@ React 19, Tailwind CSS 3, TypeScript. Voir `README.md` pour les commandes et `do
 - Français, **tutoiement**, ton direct et concret, sans jargon (expliquer chaque terme technique en une phrase).
 - **Ne jamais inventer** de statistiques, d'études, de clients, de témoignages ou de résultats. Les ordres de grandeur sont
   présentés comme indicatifs. Aucune promesse de classement garanti.
-- Offres « win/win » (`winWin` dans `src/data/services.ts`) : 99 € pour les maquettes de départ (déduits si le projet
-  est lancé), puis une mensualité sans engagement, définie avec chaque client ; ne jamais inventer de montant de
-  mensualité. Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
-  Sur l'accueil, seuls ces deux montants sont chiffrés ; les prix « à partir de » restent des repères de budget sur les
-  pages de service, la FAQ, le blog et les pages villes. Formation et référencement seul : sur devis.
+- Offres « win/win » des sites (site vitrine, site de réservation ; `winWin`, `plans` et `hasPlans()` dans
+  `src/data/services.ts`) : 99 € pour les maquettes de départ, déduits si le projet est lancé ; création sur devis ; puis
+  abonnement mensuel sans engagement, Essentiel 50 €, Croissance 100 €, Pilotage 150 € (contenu dans `plans`, affiché par
+  `<Plans>`). Si le client arrête, le site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €.
+  Applications métier et automatisation IA : sur mesure, hors formule. Ne jamais inventer d'autre montant. Sur l'accueil,
+  pas de prix « à partir de » : ils restent des repères de budget sur les pages de service, la FAQ, le blog et les villes.
 - Faits sur BabTech : uniquement ceux de `src/lib/site.ts`, `src/data/*` et de la page À propos. Tarifs : dès 800 €
   (site), 1 500 € (application métier), 3 000 € (automatisation & IA) ; site de réservation pour locations saisonnières
-  (1 à 4 logements) dès 250 €, tableau de bord en option (+ 350 €), maintenance dès 35 €/mois ; synchronisation des
+  (1 à 4 logements) dès 250 €, tableau de bord avec le forfait Pilotage ; synchronisation des
   calendriers Airbnb et Booking.com par iCal, jamais présentée comme instantanée ; SEO/GEO inclus dans les sites ;
   formation sur devis. Les documents internes fournis par l'utilisateur (devis, budgets) ne se publient pas.
 - Photos : `public/photos/` (Bastien) et `public/realisations/` (captures faites avec des données de démonstration).
