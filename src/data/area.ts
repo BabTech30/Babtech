@@ -21,7 +21,8 @@ export const otherCommunes = {
   'Ailleurs dans le Gard': [
     'Vauvert',
     'Saint-Gilles',
-    'Vergèze',
+    'Codognan',
+    'Mus',
     'Marguerittes',
     'Pont-Saint-Esprit',
     'Villeneuve-lès-Avignon',

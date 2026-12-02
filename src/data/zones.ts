@@ -600,7 +600,7 @@ export const zones: Zone[] = [
         a: "Par un appel gratuit de 30 minutes, pour faire le point sur l'existant et ce qui te fait perdre du temps. Souvent, la première étape est une fiche Google complète et un site vitrine simple, dès 800 €. Ensuite, on voit ensemble si un outil de gestion, une automatisation ou une formation à l'IA s'impose.",
       },
     ],
-    nearby: ['sommieres', 'mauguio', 'aigues-mortes'],
+    nearby: ['sommieres', 'vergeze', 'mauguio', 'aigues-mortes'],
     nearbyTowns: ['Lunel-Viel', 'Marsillargues', 'Saint-Just', 'Saturargues', 'Aimargues', 'Gallargues-le-Montueux'],
   },
   {
@@ -1057,7 +1057,7 @@ export const zones: Zone[] = [
         a: "Les assistants comme ChatGPT, Gemini ou Perplexity s'appuient sur ce qu'ils trouvent en ligne : ton site, ta fiche Google, tes avis, les annuaires. On décrit donc clairement ce que tu fais, où tu es (Écusson, quartier, arrêt de Tram'Bus) et pour qui, avec les mêmes infos partout. Personne ne peut garantir d'être cité, mais des infos précises et à jour augmentent tes chances. Ce travail de référencement sur Google (SEO) et auprès des IA (GEO) est inclus dans les sites que je crée, dès 800 €.",
       },
     ],
-    nearby: ['uzes', 'sommieres', 'beaucaire'],
+    nearby: ['uzes', 'sommieres', 'beaucaire', 'vergeze'],
     nearbyTowns: ['Marguerittes', 'Caissargues', 'Bouillargues', 'Milhaud', 'Caveirac', 'Saint-Gilles'],
     featured: 'referencement-local-geo',
   },
@@ -1351,8 +1351,120 @@ export const zones: Zone[] = [
         a: "Avec un QR code affiché sur ton étal, qui mène à une page simple : tes produits, tes autres marchés ou ta boutique, et un moyen de commander ou de recevoir tes nouvelles. Les visiteurs venus de Nîmes ou de Montpellier peuvent ainsi te retrouver entre deux samedis. Pas besoin d'un gros site pour commencer : une page claire, reliée à ta fiche Google, fait déjà le travail.",
       },
     ],
-    nearby: ['lunel', 'mauguio', 'nimes'],
+    nearby: ['lunel', 'calvisson', 'nimes'],
     nearbyTowns: ['Villevieille', 'Salinelles', 'Junas', 'Aspères', 'Boisseron', 'Saussines'],
+    featured: 'creation-site-internet',
+  },
+  {
+    slug: 'vergeze',
+    name: 'Vergèze',
+    postalCode: '30310',
+    department: 'Gard',
+    wikipedia: 'https://fr.wikipedia.org/wiki/Vergèze',
+    situation: 'Dans le sud du Gard, entre Nîmes et Lunel, avec Codognan et Mus pour voisins directs',
+    metaTitle: 'Site internet à Vergèze, Codognan et Mus',
+    metaDescription:
+      'Commerçants, artisans et indépendants de Vergèze, Codognan et Mus : un site internet et une fiche Google pour être trouvés entre Nîmes et Lunel. Appel offert.',
+    h1: "Site internet à Vergèze, Codognan et Mus : être trouvé par les clients d'à côté",
+    lead:
+      "À Vergèze, Codognan et Mus, j'aide les artisans, commerçants, restaurateurs et indépendants à être trouvés en ligne par les gens du secteur : un site internet clair, une fiche Google bien tenue, et des outils simples quand tu en as besoin. Trois communes qui se touchent, un même bassin de vie : on travaille ta visibilité là où tes clients habitent.",
+    context: [
+      "Vergèze est connue bien au-delà du Gard pour une raison simple : la source Perrier se trouve sur la commune. Autour de ce grand nom, ce sont de petites entreprises qui font le quotidien : commerces du centre, artisans du bâtiment, restaurants, indépendants, vignerons. Codognan et Mus, les deux villages voisins, partagent la même intercommunalité, Rhôny Vistre Vidourle, et souvent les mêmes clients. Ici, on se connaît, et le bouche-à-oreille marche encore. Mais celui qui vient de s'installer ne connaît personne : il cherche sur son téléphone.",
+      "La gare de Vergèze-Codognan est desservie par les trains régionaux vers Nîmes et Lunel, et une partie des habitants travaille ailleurs la journée. Le soir ou le week-end, ils tapent « électricien Vergèze », « coiffeur Codognan » ou « maçon Mus ». Sur ces recherches très locales, il y a moins de monde en face que sur « Nîmes » ou « Montpellier ». Une fiche Google complète, quelques avis récents et un site clair peuvent faire la différence face à un concurrent installé à trente kilomètres, qui ne connaît pas tes rues.",
+      "Ce secteur a son rythme : les fêtes votives de l'été, les vendanges, la rentrée. Un partenaire qui le sait ne te proposera pas de lancer ton site en plein mois d'août si tu tiens un restaurant. J'ai dirigé une TPE pendant 14 ans : je sais ce que c'est de répondre au téléphone entre deux chantiers. On commence petit, par ce qui t'amène des appels, puis on ajoute le reste quand tu en as besoin : un devis en ligne, un planning partagé, une automatisation.",
+    ],
+    sectors: [
+      {
+        name: 'Artisans du bâtiment de Vergèze, Codognan et Mus',
+        need: 'Tes chantiers en photos, les communes où tu te déplaces écrites noir sur blanc, et une demande de devis que le client remplit en deux minutes.',
+      },
+      {
+        name: 'Commerces et services du centre de Vergèze',
+        need: "Une fiche Google avec tes vrais horaires, des avis récents et un site vitrine simple : de quoi être choisi par ceux qui viennent d'arriver dans le secteur.",
+      },
+      {
+        name: 'Restaurants, snacks et traiteurs',
+        need: 'Ta carte en ligne, lisible sur téléphone, un QR menu sur les tables et des horaires à jour pendant les fêtes votives.',
+      },
+      {
+        name: 'Vignerons et producteurs',
+        need: "Un site qui présente ton domaine, des horaires de caveau fiables sur Google et un fichier clients relancé avant les fêtes de fin d'année.",
+      },
+    ],
+    meeting:
+      "On se parle d'abord 30 minutes, au téléphone ou en visio : c'est gratuit et sans engagement. Quand le projet s'y prête, je viens te voir à Vergèze, à Codognan ou à Mus, dans ton atelier ou ta boutique. Le reste avance à distance, avec ton accord à chaque étape.",
+    faq: [
+      {
+        q: 'Mon entreprise est à Codognan ou à Mus : dois-je viser Vergèze, ou Nîmes, sur Google ?',
+        a: "D'abord ta vraie zone. Sur ta fiche Google et sur ton site, on écrit les communes où tu travailles vraiment : Codognan, Mus, Vergèze, puis celles autour si tu t'y déplaces. Viser Nîmes d'entrée te met face à beaucoup plus de concurrents ; commencer par chez toi est plus réaliste, et on élargit ensuite.",
+      },
+      {
+        q: 'Je suis artisan à Vergèze et je travaille déjà grâce au bouche-à-oreille : à quoi me servirait un site ?',
+        a: "À rassurer ceux à qui on a donné ton nom. Aujourd'hui, même un client recommandé te cherche sur son téléphone avant d'appeler : s'il ne trouve rien, ou une fiche vide, il hésite. Un site vitrine simple avec tes réalisations démarre à 800 €, après des maquettes à 99 € déduits si on lance, puis un abonnement sans engagement dès 50 € par mois.",
+      },
+      {
+        q: 'Je tiens un restaurant ou un snack à Vergèze : par quoi commencer ?',
+        a: "Par ce que tes clients cherchent en premier : tes horaires, ta carte et ton numéro. Une fiche Google à jour et une carte lisible sur téléphone, avec un QR code sur les tables, règlent déjà l'essentiel. La réservation en ligne ou la commande à emporter viennent ensuite, si tu en as besoin.",
+      },
+    ],
+    nearby: ['calvisson', 'lunel', 'nimes'],
+    nearbyTowns: ['Codognan', 'Mus', 'Vestric-et-Candiac', 'Boissières', 'Le Cailar', 'Aigues-Vives'],
+    featured: 'creation-site-internet',
+  },
+  {
+    slug: 'calvisson',
+    name: 'Calvisson',
+    postalCode: '30420',
+    department: 'Gard',
+    wikipedia: 'https://fr.wikipedia.org/wiki/Calvisson',
+    situation: 'Au cœur de la Vaunage, à 17 km au sud-ouest de Nîmes et à 10 km de Sommières',
+    metaTitle: 'Site internet à Calvisson et en Vaunage',
+    metaDescription:
+      "Commerçants, artisans, vignerons et gîtes de Calvisson et de la Vaunage : un site internet et une fiche Google pour être trouvés près de chez toi. Appel offert.",
+    h1: 'Site internet à Calvisson : ton activité visible dans toute la Vaunage',
+    lead:
+      "À Calvisson et dans les villages de la Vaunage, j'aide les commerçants, artisans, vignerons et propriétaires de gîtes à être trouvés en ligne : un site internet clair, une fiche Google bien tenue et, si besoin, la réservation en direct. Tes clients viennent du village, de Nîmes ou de Sommières : on fait en sorte qu'ils tombent sur toi.",
+    context: [
+      "Calvisson est l'un des gros villages de la Vaunage, cette combe de vignes, d'oliviers et de garrigue entre Nîmes et Sommières. La vie s'y organise autour des halles et du marché du dimanche, sous le Roc de Gachone et ses moulins. Avec les hameaux de Sinsans et de Bizac, la commune compte plus de 6 000 habitants : autant de clients possibles pour les commerces, les artisans, les indépendants et les vignerons du coin. Beaucoup travaillent encore au bouche-à-oreille. Ça marche, jusqu'au jour où le client compare sur son téléphone.",
+      "La Vaunage attire aussi du monde de l'extérieur : cyclistes et promeneurs de la voie verte, aménagée sur une ancienne voie ferrée, randonneurs autour du Roc de Gachone, visiteurs de la Maison du Boutis ou du Vinopanorama. Ils tapent « restaurant Calvisson », « gîte Vaunage » ou « caveau Calvisson ». Les habitants, eux, cherchent « plombier Calvisson » ou « coiffeur Congénies ». Dans les deux cas, ils veulent des horaires fiables, des photos, des avis et un numéro qui répond. Sinon, ils appellent le suivant.",
+      "Calvisson regarde des deux côtés : Nîmes est à 17 km, Sommières à 10 km, et la commune fait partie du Pays de Sommières. Tes clients peuvent donc venir de partout dans le secteur. J'ai dirigé une TPE pendant 14 ans : je sais qu'on n'a ni le temps ni l'envie de tout refaire d'un coup. On commence par l'essentiel, une fiche Google solide et un site clair, puis on ajoute la réservation en ligne, un outil de gestion ou une automatisation quand ça vaut le coup.",
+    ],
+    sectors: [
+      {
+        name: 'Commerces et artisans de bouche du village',
+        need: "Des horaires à jour sur Google, dimanche de marché compris, et un site vitrine où l'on voit tes produits avant de passer te voir.",
+      },
+      {
+        name: "Vignerons et producteurs d'huile d'olive de la Vaunage",
+        need: 'Un site qui raconte ton domaine, des horaires de caveau fiables et un fichier clients relancé automatiquement avant les fêtes.',
+      },
+      {
+        name: "Gîtes, chambres d'hôtes et locations de vacances",
+        need: 'Un site de réservation en direct, avec tes calendriers Airbnb et Booking.com synchronisés par iCal, pour tes habitués comme pour les visiteurs de la voie verte.',
+      },
+      {
+        name: 'Artisans du bâtiment de la Vaunage',
+        need: "Tes chantiers en photos, ta zone d'intervention de Caveirac à Congénies, et une demande de devis en ligne qui t'évite les allers-retours au téléphone.",
+      },
+    ],
+    meeting:
+      "Notre premier échange dure 30 minutes, il est gratuit et se fait au téléphone ou en visio, hors dimanche matin si tu es au marché. Calvisson est à une quarantaine de kilomètres de Montpellier : quand le projet s'y prête, je viens te voir au caveau, en boutique ou dans ton gîte. Le reste avance à distance, avec ton accord à chaque étape.",
+    faq: [
+      {
+        q: 'Je loue un gîte en Vaunage : puis-je recevoir des réservations sans passer par Airbnb ?',
+        a: "Oui, en plus d'Airbnb, pas à sa place. Je crée un site de réservation pour 1 à 4 logements à partir de 250 €, puis un abonnement sans engagement dès 50 € par mois. Tes calendriers Airbnb et Booking.com sont synchronisés par iCal (un lien de calendrier standard), avec un décalage de quelques heures : on convient ensemble d'une règle simple pour les arrivées de dernière minute.",
+      },
+      {
+        q: 'Mon commerce est à Calvisson, mais mes clients viennent de toute la Vaunage : comment le montrer ?',
+        a: "En décrivant ta vraie zone, sur ta fiche Google comme sur ton site : Calvisson, puis les villages où tes clients habitent, de Saint-Côme-et-Maruéjols à Nages-et-Solorgues. On y ajoute des infos utiles, comme tes horaires du dimanche de marché ou la livraison, plutôt qu'une simple liste de communes. Google et tes clients comprennent alors jusqu'où tu rayonnes.",
+      },
+      {
+        q: 'Je vends au marché du dimanche à Calvisson : comment retrouver mes clients le reste de la semaine ?',
+        a: "Avec un QR code sur ton étal, qui mène à une page simple : tes produits, tes autres marchés et un moyen de commander ou de recevoir tes nouvelles. Pas besoin d'un gros site pour commencer : une page claire et une fiche Google à jour suffisent souvent pour garder le lien.",
+      },
+    ],
+    nearby: ['vergeze', 'sommieres', 'nimes'],
+    nearbyTowns: ['Congénies', 'Nages-et-Solorgues', 'Saint-Côme-et-Maruéjols', 'Boissières', 'Saint-Dionisy', 'Aujargues'],
     featured: 'creation-site-internet',
   },
   {
@@ -1490,7 +1602,7 @@ export function ofCity(name: string) {
 /** Les deux départements couverts, dans l'ordre d'affichage, avec leurs villes. */
 export const departments: { name: Department; label: string; intro: string }[] = [
   { name: 'Hérault', label: "Dans l'Hérault", intro: "Montpellier et sa métropole, le littoral, le Biterrois et le cœur d'Hérault." },
-  { name: 'Gard', label: 'Dans le Gard', intro: "Nîmes, Alès et les Cévennes, l'Uzège, la Camargue gardoise et la vallée du Rhône." },
+  { name: 'Gard', label: 'Dans le Gard', intro: "Nîmes, la Vaunage, Alès et les Cévennes, l'Uzège, la Camargue gardoise et la vallée du Rhône." },
 ]
 
 export const zonesIn = (department: Department) => zones.filter((z) => z.department === department)

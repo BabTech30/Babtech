@@ -22,7 +22,7 @@ export type AdminTask = {
   auto?: 'password-changed'
 }
 
-export const adminUpdatedAt = '2026-12-01'
+export const adminUpdatedAt = '2026-12-02'
 
 export const adminPhases: AdminPhase[] = [
   { id: 'site', title: 'Site prêt' },
@@ -231,7 +231,7 @@ export const adminTasks: AdminTask[] = [
     phase: 'local',
     owner: 'claude',
     done: true,
-    title: "Pages villes : 17 dans l'Hérault, 8 dans le Gard",
+    title: "Pages villes : 17 dans l'Hérault, 10 dans le Gard",
     detail:
       'Un contenu propre à chaque ville (faits vérifiés, aucun chiffre inventé), le service le plus utile sur place mis en avant, des liens entre villes voisines et des données lisibles par Google et les IA.',
     link: '/zones-intervention/',
@@ -493,6 +493,10 @@ export const adminDecisions = [
   {
     date: '2026-12-01',
     text: "Offres win/win des sites (vitrine et réservation) : 99 € pour les maquettes de départ, déduits si le projet est lancé ; création sur devis ; puis abonnement sans engagement, Essentiel 50 €, Croissance 100 €, Pilotage 150 € par mois. Si le client arrête, son site n'est plus hébergé ; ses fichiers peuvent lui être remis pour 150 à 500 €. L'ancienne maintenance à 35 € par mois et le tableau de bord en option à 350 € sont remplacés par ces forfaits. Applications métier et automatisation IA : sur mesure.",
+  },
+  {
+    date: '2026-12-02',
+    text: "Référencement local renforcé autour de Vergèze : deux nouvelles pages, « Vergèze, Codognan et Mus » et « Calvisson et la Vaunage » (27 pages villes). Pas de page séparée pour Codognan et Mus tant qu'il n'y a pas de contenu propre à chacune (client, projet, fait local) : des pages trop proches seraient déclassées. La page de présentation ouverte par QR code reprend la formule win/win de l'accueil.",
   },
 ]
 

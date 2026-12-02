@@ -21,7 +21,7 @@ Trois piliers, répétés de façon cohérente partout (site, Google Business Pr
 ```
 Accueil
 ├── Services (hub)            → 6 pages services (1 page = 1 intention de recherche)
-├── Zones d'intervention (hub) → 25 pages villes au contenu local unique (17 dans l'Hérault, 8 dans le Gard)
+├── Zones d'intervention (hub) → 27 pages villes au contenu local unique (17 dans l'Hérault, 10 dans le Gard)
 ├── Blog (hub)                → 4 catégories = 4 thèmes de la future communauté
 ├── Communauté                → liste d'attente, puis événements et groupes
 ├── Réalisations, À propos, FAQ, Contact
