@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { hasPlans, winWin, type Accent, type Service } from '@/data/services'
+import { offerLabel, type Accent, type Service } from '@/data/services'
 import { fr } from '@/lib/typography'
 import { Icon } from './Icon'
 
@@ -59,7 +59,7 @@ export function ServiceCard({
       <p className={`text-sm font-medium ${a.text} ${compact ? 'mb-4 flex-1 sm:mb-3 sm:flex-none' : 'mb-3'}`}>{service.promise}</p>
       <p className={`mb-6 flex-1 text-[14.5px] leading-relaxed text-txt-secondary ${compact ? 'hidden sm:block' : ''}`}>{fr(service.summary)}</p>
       <div className="flex items-center justify-between gap-3 border-t border-bord pt-4">
-        <span className="text-sm font-semibold text-txt-primary">{fr(price ? service.priceLabel : hasPlans(service.slug) ? winWin.short : winWin.custom)}</span>
+        <span className="text-sm font-semibold text-txt-primary">{fr(price ? service.priceLabel : offerLabel(service.slug))}</span>
         <span className={`inline-flex items-center gap-1 text-[13px] font-medium ${a.text}`}>
           Découvrir <Icon name="arrow-right" className="h-4 w-4" />
         </span>

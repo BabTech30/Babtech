@@ -610,6 +610,9 @@ export const winWin = {
 const PLAN_SERVICES: ServiceSlug[] = ['creation-site-internet', 'site-reservation-location-saisonniere']
 export const hasPlans = (slug: ServiceSlug) => PLAN_SERVICES.includes(slug)
 
+/** Mention affichée à la place du prix sur les pages de premier contact (accueil, présentation par QR code). */
+export const offerLabel = (slug: ServiceSlug) => (hasPlans(slug) ? winWin.short : winWin.custom)
+
 /** Forfaits mensuels des sites, sans engagement. Chaque forfait reprend le précédent et ajoute ses propres lignes. */
 export const plans = [
   {

@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/Icon'
 import { JsonLd } from '@/components/JsonLd'
 import { YouTubeVideo } from '@/components/YouTubeVideo'
 import { getCaseStudy } from '@/data/portfolio'
-import { getService, type ServiceSlug } from '@/data/services'
+import { offerLabel, winWin, type ServiceSlug } from '@/data/services'
 import { graph, ids, webPageNode } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 import { formatPhone, site, telLink } from '@/lib/site'
@@ -146,6 +146,13 @@ export default function Presentation() {
             <h2 id="offres" className="section-title">
               Ce que je peux faire pour toi
             </h2>
+            {/* Même formule que sur l'accueil : pas de prix « à partir de » sur une page de premier contact. */}
+            <p className="text-base leading-relaxed text-txt-secondary md:text-[17px]">
+              <strong className="font-semibold text-white">{winWin.name}</strong>&nbsp;: {fr(winWin.hook)}{' '}
+              <Link href="/services#forfaits" className="font-medium text-emerald-b hover:underline">
+                Voir les 3 forfaits
+              </Link>
+            </p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {offers.map((o) => (
@@ -157,7 +164,7 @@ export default function Presentation() {
                   <span className="mb-2 font-outfit text-xl font-semibold tracking-tight text-white">{o.title}</span>
                   <span className="mb-5 flex-1 text-[15px] leading-relaxed text-txt-secondary">{fr(o.text)}</span>
                   <span className="flex items-center justify-between gap-3 border-t border-bord pt-4 text-sm">
-                    <span className="font-semibold text-txt-primary">{fr(getService(o.slug)?.priceLabel ?? 'Sur devis')}</span>
+                    <span className="font-semibold text-txt-primary">{fr(offerLabel(o.slug))}</span>
                     <span className="inline-flex items-center gap-1 font-medium text-emerald-b">
                       En savoir plus <Icon name="arrow-right" className="h-4 w-4" />
                     </span>
@@ -256,7 +263,7 @@ export default function Presentation() {
             <p className="mt-7 max-w-[640px] text-[15px] leading-relaxed text-txt-secondary">
               Tu loues un ou quelques logements&nbsp;? La même approche existe en version simple&nbsp;:{' '}
               <Link href="/services/site-reservation-location-saisonniere" className="font-medium text-emerald-b hover:underline">
-                un site de réservation pour 1 à 4 logements, à partir de 250&nbsp;€
+                un site de réservation pour 1 à 4 logements
               </Link>
               .
             </p>
