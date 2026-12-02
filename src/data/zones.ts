@@ -1371,7 +1371,7 @@ export const zones: Zone[] = [
     context: [
       "Vergèze est connue bien au-delà du Gard pour une raison simple : la source Perrier se trouve sur la commune. Autour de ce grand nom, ce sont de petites entreprises qui font le quotidien : commerces du centre, artisans du bâtiment, restaurants, indépendants, vignerons. Codognan et Mus, les deux villages voisins, partagent la même intercommunalité, Rhôny Vistre Vidourle, et souvent les mêmes clients. Ici, on se connaît, et le bouche-à-oreille marche encore. Mais celui qui vient de s'installer ne connaît personne : il cherche sur son téléphone.",
       "La gare de Vergèze-Codognan est desservie par les trains régionaux vers Nîmes et Lunel, et une partie des habitants travaille ailleurs la journée. Le soir ou le week-end, ils tapent « électricien Vergèze », « coiffeur Codognan » ou « maçon Mus ». Sur ces recherches très locales, il y a moins de monde en face que sur « Nîmes » ou « Montpellier ». Une fiche Google complète, quelques avis récents et un site clair peuvent faire la différence face à un concurrent installé à trente kilomètres, qui ne connaît pas tes rues.",
-      "Ce secteur a son rythme : les fêtes votives de l'été, les vendanges, la rentrée. Un partenaire qui le sait ne te proposera pas de lancer ton site en plein mois d'août si tu tiens un restaurant. J'ai dirigé une TPE pendant 14 ans : je sais ce que c'est de répondre au téléphone entre deux chantiers. On commence petit, par ce qui t'amène des appels, puis on ajoute le reste quand tu en as besoin : un devis en ligne, un planning partagé, une automatisation.",
+      "Ce secteur, je le connais : j'y ai habité et j'y garde beaucoup d'attaches. Il a son rythme : les fêtes votives de l'été, les vendanges, la rentrée. Je ne te proposerai donc pas de lancer ton site en plein mois d'août si tu tiens un restaurant. J'ai aussi dirigé une TPE pendant 14 ans : je sais ce que c'est de répondre au téléphone entre deux chantiers. On commence petit, par ce qui t'amène des appels, puis on ajoute le reste quand tu en as besoin : un devis en ligne, un planning partagé, une automatisation.",
     ],
     sectors: [
       {
@@ -1392,7 +1392,7 @@ export const zones: Zone[] = [
       },
     ],
     meeting:
-      "On se parle d'abord 30 minutes, au téléphone ou en visio : c'est gratuit et sans engagement. Quand le projet s'y prête, je viens te voir à Vergèze, à Codognan ou à Mus, dans ton atelier ou ta boutique. Le reste avance à distance, avec ton accord à chaque étape.",
+      "On se parle d'abord 30 minutes, au téléphone ou en visio : c'est gratuit et sans engagement. Quand le projet s'y prête, je viens te voir à Vergèze, à Codognan ou à Mus, dans ton atelier ou ta boutique : c'est un secteur où j'ai vécu. Le reste avance à distance, avec ton accord à chaque étape.",
     faq: [
       {
         q: 'Mon entreprise est à Codognan ou à Mus : dois-je viser Vergèze, ou Nîmes, sur Google ?',
@@ -1427,7 +1427,7 @@ export const zones: Zone[] = [
     context: [
       "Calvisson est l'un des gros villages de la Vaunage, cette combe de vignes, d'oliviers et de garrigue entre Nîmes et Sommières. La vie s'y organise autour des halles et du marché du dimanche, sous le Roc de Gachone et ses moulins. Avec les hameaux de Sinsans et de Bizac, la commune compte plus de 6 000 habitants : autant de clients possibles pour les commerces, les artisans, les indépendants et les vignerons du coin. Beaucoup travaillent encore au bouche-à-oreille. Ça marche, jusqu'au jour où le client compare sur son téléphone.",
       "La Vaunage attire aussi du monde de l'extérieur : cyclistes et promeneurs de la voie verte, aménagée sur une ancienne voie ferrée, randonneurs autour du Roc de Gachone, visiteurs de la Maison du Boutis ou du Vinopanorama. Ils tapent « restaurant Calvisson », « gîte Vaunage » ou « caveau Calvisson ». Les habitants, eux, cherchent « plombier Calvisson » ou « coiffeur Congénies ». Dans les deux cas, ils veulent des horaires fiables, des photos, des avis et un numéro qui répond. Sinon, ils appellent le suivant.",
-      "Calvisson regarde des deux côtés : Nîmes est à 17 km, Sommières à 10 km, et la commune fait partie du Pays de Sommières. Tes clients peuvent donc venir de partout dans le secteur. J'ai dirigé une TPE pendant 14 ans : je sais qu'on n'a ni le temps ni l'envie de tout refaire d'un coup. On commence par l'essentiel, une fiche Google solide et un site clair, puis on ajoute la réservation en ligne, un outil de gestion ou une automatisation quand ça vaut le coup.",
+      "Calvisson regarde des deux côtés : Nîmes est à 17 km, Sommières à 10 km, et la commune fait partie du Pays de Sommières. Tes clients peuvent donc venir de partout dans le secteur. J'ai habité ce coin du Gard, et j'ai dirigé une TPE pendant 14 ans : je connais les villages, et je sais qu'on n'a ni le temps ni l'envie de tout refaire d'un coup. On commence par l'essentiel, une fiche Google solide et un site clair, puis on ajoute la réservation en ligne, un outil de gestion ou une automatisation quand ça vaut le coup.",
     ],
     sectors: [
       {
